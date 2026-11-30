@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { BookOpen, BriefcaseMedical, CalendarRange, ClipboardCheck, Compass, Ellipsis, FileText, Gauge, LayoutDashboard, Microscope, UserRoundCog, type LucideIcon } from 'lucide-react';
+import { Award as AwardIcon, BookOpen, BriefcaseMedical, CalendarRange, ClipboardCheck, Ellipsis, FileText, Gauge, LayoutDashboard, Microscope, UserRoundCog, type LucideIcon } from 'lucide-react';
 import shield from './assets/jhu-shield.jpg';
 import Dashboard from './pages/Dashboard';
 import Experiences from './pages/Experiences';
 import Outputs from './pages/Outputs';
 import Research from './pages/Research';
 import Internships from './pages/Internships';
+import Awards from './pages/Awards';
 import Gaps from './pages/Gaps';
-import Opportunities from './pages/Opportunities';
 import Guides from './pages/Guides';
 import Settings from './pages/Settings';
 import Planner from './pages/Planner';
@@ -23,8 +23,8 @@ const PAGES: readonly { id: string; label: string; icon: LucideIcon }[] = [
   { id: 'research', label: 'Research targeting', icon: Microscope },
   { id: 'outputs', label: 'Research output', icon: FileText },
   { id: 'internships', label: 'Internships', icon: ClipboardCheck },
+  { id: 'awards', label: 'Awards & grants', icon: AwardIcon },
   { id: 'gaps', label: 'Gap analysis', icon: Gauge },
-  { id: 'opportunities', label: 'Opportunities', icon: Compass },
   { id: 'guides', label: 'Guides', icon: BookOpen },
   { id: 'settings', label: 'Profile & academics', icon: UserRoundCog },
 ] as const;
@@ -37,10 +37,12 @@ const TABS = [
 ];
 const MORE = PAGES.filter((p) => !TABS.some((t) => t.id === p.id));
 
-type PageId = 'dashboard' | 'experiences' | 'planner' | 'research' | 'outputs' | 'internships' | 'gaps' | 'opportunities' | 'guides' | 'settings';
+type PageId = 'dashboard' | 'experiences' | 'planner' | 'research' | 'outputs' | 'internships' | 'awards' | 'gaps' | 'guides' | 'settings';
 
 function currentPage(): PageId {
-  const h = window.location.hash.slice(1);
+  // "#internships/suggested" opens a tab inside a page; the old Opportunities page now lives there.
+  const h = window.location.hash.slice(1).split('/')[0];
+  if (h === 'opportunities') return 'internships';
   return (PAGES.find((p) => p.id === h)?.id ?? 'dashboard') as PageId;
 }
 
@@ -142,8 +144,8 @@ export default function App() {
         {page === 'research' && <Research />}
         {page === 'outputs' && <Outputs go={go} />}
         {page === 'internships' && <Internships />}
+        {page === 'awards' && <Awards />}
         {page === 'gaps' && <Gaps go={go} />}
-        {page === 'opportunities' && <Opportunities />}
         {page === 'guides' && <Guides />}
         {page === 'settings' && <Settings />}
         </div>

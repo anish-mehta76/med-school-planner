@@ -296,8 +296,8 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
       <section className="card">
         <div className="card-head">
           <h2>Recommended for you</h2>
-          <button className="link" onClick={() => go('opportunities')}>
-            All opportunities <ArrowRight size={16} aria-hidden />
+          <button className="link" onClick={() => go('internships/suggested')}>
+            Internships that fit you <ArrowRight size={16} aria-hidden />
           </button>
         </div>
         <div className="opp-grid">

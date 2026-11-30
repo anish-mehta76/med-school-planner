@@ -66,13 +66,26 @@ export const REQUIREMENT_LABEL: Record<RequirementKind, string> = {
   interview: 'Interview',
   enrollment: 'Proof of enrollment',
   fee: 'Application fee',
+  proposal: 'Research proposal',
+  abstract: 'Abstract',
+  budget: 'Budget',
+  endorsement: 'Mentor endorsement form',
+  nomination: 'Campus nomination',
+  irb: 'IRB approval',
   other: 'Other',
 };
 
-export const REQUIREMENT_KINDS = Object.keys(REQUIREMENT_LABEL) as RequirementKind[];
+/** What internship applications usually ask for (the chips on the Internships form). */
+export const REQUIREMENT_KINDS: RequirementKind[] = ['resume', 'cover', 'personal', 'supplemental', 'research', 'short', 'transcript', 'recs', 'writing', 'scores', 'interview', 'enrollment', 'fee', 'other'];
+
+/** Anything with requirements and letters: an internship or an award. */
+export type Application = { requirements: Requirement[]; recommenders: Recommender[] };
 
 /** Kinds that often come more than once in one application. */
 export const REPEATABLE: RequirementKind[] = ['supplemental', 'short', 'writing', 'other'];
+
+/** Kinds where a prompt and length limit are worth writing down. */
+export const WRITTEN: RequirementKind[] = ['cover', 'personal', 'supplemental', 'research', 'short', 'writing', 'proposal', 'abstract', 'other'];
 
 export const REQUIREMENT_STATUS_LABEL: Record<RequirementStatus, string> = {
   todo: 'Not started',
@@ -120,23 +133,23 @@ export function dueLabel(iso: string, today: string, verb = 'Due'): string {
 }
 
 /** Letters that have been requested but not yet sent in. */
-export const waitingOn = (i: Internship) => i.recommenders.filter((r) => r.status === 'asked' || r.status === 'agreed');
+export const waitingOn = (i: Application) => i.recommenders.filter((r) => r.status === 'asked' || r.status === 'agreed');
 /** Everyone you have asked, whatever they said. */
-export const askedList = (i: Internship) => i.recommenders.filter((r) => r.status !== 'to-ask');
+export const askedList = (i: Application) => i.recommenders.filter((r) => r.status !== 'to-ask');
 
 /** Letters the program wants: the "count" on its letters requirement, else one per listed recommender who hasn't declined. */
-export function lettersNeeded(i: Internship): number {
+export function lettersNeeded(i: Application): number {
   const req = i.requirements.find((r) => r.kind === 'recs');
   if (!req) return 0;
   return req.count ?? i.recommenders.filter((r) => r.status !== 'declined').length;
 }
 
-export function lettersIn(i: Internship): number {
+export function lettersIn(i: Application): number {
   return i.recommenders.filter((r) => r.status === 'submitted').length;
 }
 
 /** Materials you write or upload yourself (letters are tracked by recommender). */
-export function materials(i: Internship): { done: number; total: number } {
+export function materials(i: Application): { done: number; total: number } {
   const own = i.requirements.filter((r) => r.kind !== 'recs');
   return { done: own.filter((r) => r.status === 'ready' || r.status === 'submitted').length, total: own.length };
 }
@@ -235,8 +248,8 @@ export function internshipTasks(list: Internship[], today: string): InternshipTa
 }
 
 /** Everyone you have listed as a recommender, grouped by name across applications. */
-export function recommendersByPerson(list: Internship[]): { name: string; role?: string; email?: string; items: { i: Internship; r: Recommender }[] }[] {
-  const map = new Map<string, { name: string; role?: string; email?: string; items: { i: Internship; r: Recommender }[] }>();
+export function recommendersByPerson<T extends Application>(list: T[]): { name: string; role?: string; email?: string; items: { i: T; r: Recommender }[] }[] {
+  const map = new Map<string, { name: string; role?: string; email?: string; items: { i: T; r: Recommender }[] }>();
   for (const i of list) {
     for (const r of i.recommenders) {
       const key = r.name.trim().toLowerCase();
@@ -250,6 +263,9 @@ export function recommendersByPerson(list: Internship[]): { name: string; role?:
   }
   return [...map.values()].sort((a, b) => waitingCount(b) - waitingCount(a) || a.name.localeCompare(b.name));
 }
+
+/** How many different people you've listed as recommenders anywhere. */
+export const writerCount = (...lists: Application[][]) => new Set(lists.flat().flatMap((x) => x.recommenders.map((r) => r.name.trim().toLowerCase())).filter(Boolean)).size;
 
 const waitingCount = (p: { items: { r: Recommender }[] }) => p.items.filter(({ r }) => r.status === 'asked' || r.status === 'agreed').length;
 

@@ -84,6 +84,20 @@ export interface Profile {
   gradYear: number;
   /** The year you submit AMCAS (it opens in May of this year). */
   applicationYear: number;
+  /** What the Suggested tabs use to check eligibility and match interests. */
+  fit?: FitPrefs;
+}
+
+/** Research and career areas used to match programs to what you care about. */
+export type Interest = 'cancer' | 'public-health' | 'computational' | 'lab' | 'clinical' | 'neuroscience' | 'global' | 'policy' | 'humanities' | 'engineering';
+
+/** Where an internship happens. */
+export type Region = 'baltimore-dc' | 'nyc' | 'elsewhere';
+
+export interface FitPrefs {
+  citizenship?: 'citizen' | 'permanent-resident' | 'international';
+  interests: Interest[];
+  regions: Region[];
 }
 
 export interface Benchmark {
@@ -121,6 +135,10 @@ export interface AppState {
   planner?: PlannerState;
   /** Internships and summer programs you are applying to. */
   internships: Internship[];
+  /** Awards, grants, scholarships and fellowships you are applying to. */
+  awards: Award[];
+  /** Everyone who writes letters for you, shared by internships and awards. */
+  letterWriters: LetterWriter[];
 }
 
 export type Severity = 'critical' | 'gap' | 'on-track' | 'strong';
@@ -335,6 +353,12 @@ export type RequirementKind =
   | 'interview'
   | 'enrollment'
   | 'fee'
+  | 'proposal'
+  | 'abstract'
+  | 'budget'
+  | 'endorsement'
+  | 'nomination'
+  | 'irb'
   | 'other';
 
 export type RequirementStatus = 'todo' | 'drafting' | 'ready' | 'submitted';
@@ -356,8 +380,22 @@ export interface Requirement {
 
 export type RecommenderStatus = 'to-ask' | 'asked' | 'agreed' | 'submitted' | 'declined';
 
+/** Someone who writes letters for you, kept once and reused across applications. */
+export interface LetterWriter {
+  id: string;
+  name: string;
+  /** e.g. "PI, Dunaif Lab" or "CHEM 101 professor". */
+  role?: string;
+  institution?: string;
+  email?: string;
+  notes?: string;
+  addedOn: string;
+}
+
 export interface Recommender {
   id: string;
+  /** The person in your Recommenders list this letter is from. */
+  writerId?: string;
   name: string;
   /** e.g. "PI, Dunaif Lab" or "CHEM 101 professor". */
   role?: string;
@@ -412,4 +450,100 @@ export interface Internship {
   createdAt: string;
   /** Experience created when you accepted the offer. */
   experienceId?: string;
+  /** Program-list entry this was filled from, and where its facts came from. */
+  catalogId?: string;
+  sourceUrls?: string[];
+  checkedOn?: string;
+}
+
+// ── Awards, grants and fellowships ─────────────────────────────────────────
+
+export type AwardStatus =
+  | 'interested'
+  | 'preparing'
+  | 'campus-round'
+  | 'submitted'
+  | 'finalist'
+  | 'awarded'
+  | 'accepted'
+  | 'not-selected'
+  | 'declined'
+  | 'withdrawn';
+
+export type AwardKind = 'research-grant' | 'fellowship' | 'scholarship' | 'travel' | 'summer-program' | 'prize' | 'other';
+
+/** Where it comes from: your school, a national body, or somewhere else. */
+export type AwardLevel = 'campus' | 'national' | 'other';
+
+export type ClassYear = 'first-year' | 'sophomore' | 'junior' | 'senior' | 'graduating';
+
+export type Citizenship = 'any' | 'us-pr' | 'us-only';
+
+/** Things you owe once you win. */
+export type AwardObligation =
+  | 'progress-reports'
+  | 'final-paper'
+  | 'symposium'
+  | 'conference'
+  | 'receipts'
+  | 'course'
+  | 'full-time'
+  | 'gpa'
+  | 'other';
+
+export interface Award {
+  id: string;
+  name: string;
+  /** Office or organization giving it, e.g. "Hopkins Office for Undergraduate Research". */
+  funder: string;
+  kind?: AwardKind;
+  level?: AwardLevel;
+  /** Largest amount in dollars, for sorting and totals. */
+  amount?: number;
+  /** How the money comes, e.g. "Up to $12,000 over three years". */
+  amountNote?: string;
+  /** What you actually received, once awarded. */
+  amountAwarded?: number;
+  /** e.g. "Summer 2027" or "2027–28". */
+  term?: string;
+  programUrl?: string;
+  portalUrl?: string;
+  /** Username or email you used for the portal. Never a password. */
+  portalLogin?: string;
+  description: string;
+  classYears: ClassYear[];
+  citizenship?: Citizenship;
+  minGpa?: number;
+  /** Anything else: school, major, Pell eligibility, research area. */
+  eligibility?: string;
+  /** Your school picks nominees before the national round. */
+  nominationRequired?: boolean;
+  opensOn?: string;
+  /** Campus nomination or pre-application deadline. */
+  internalDeadline?: string;
+  internalDeadlineLabel?: string;
+  deadline?: string;
+  rolling?: boolean;
+  decisionExpected?: string;
+  status: AwardStatus;
+  priority?: 'high' | 'medium' | 'low';
+  submittedOn?: string;
+  interviewOn?: string;
+  decisionOn?: string;
+  /** Respond-by date once awarded. */
+  acceptBy?: string;
+  contactName?: string;
+  contactEmail?: string;
+  requirements: Requirement[];
+  recommenders: Recommender[];
+  obligations: AwardObligation[];
+  obligationNotes?: string;
+  fitNotes?: string;
+  notes?: string;
+  log: { date: string; text: string }[];
+  createdAt: string;
+  /** Catalog entry this was filled from, and where its facts came from. */
+  catalogId?: string;
+  sourceUrls?: string[];
+  checkedOn?: string;
 }
