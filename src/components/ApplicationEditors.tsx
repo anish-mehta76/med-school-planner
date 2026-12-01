@@ -1,7 +1,8 @@
-import { Check, ExternalLink, Mail, Plus, Trash2, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, ExternalLink, Mail, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { formatDateShort } from '../lib/format';
 import type { LetterWriter, Recommender, RecommenderStatus, Requirement, RequirementKind, RequirementStatus } from '../types';
-import { findWriter, writerKey } from '../engine/letterWriters';
+import { addWriter, findWriter, onLetterList, writerKey } from '../engine/letterWriters';
 import { localDate, uid } from '../store/useStore';
 import { lettersIn, lettersNeeded, RECOMMENDER_STATUS_LABEL, RECOMMENDER_TONE, REPEATABLE, REQUIREMENT_KINDS, REQUIREMENT_LABEL, REQUIREMENT_STATUS_LABEL, requirementName, waitingOn, WRITTEN } from '../engine/internships';
 
@@ -132,7 +133,7 @@ export function RequirementsEditor({ list, onChange, kinds = REQUIREMENT_KINDS, 
   );
 }
 
-export function RecommendersEditor({ list, onChange, known }: { list: Recommender[]; onChange: (l: Recommender[]) => void; known: LetterWriter[] }) {
+export function RecommendersEditor({ list, onChange, known, requirements = [] }: { list: Recommender[]; onChange: (l: Recommender[]) => void; known: LetterWriter[]; requirements?: Requirement[] }) {
   const set = (id: string, p: Partial<Recommender>) => onChange(list.map((r) => (r.id === id ? { ...r, ...p } : r)));
   /** Typing a saved person's name links them and fills in their role and email. */
   const pickName = (id: string, name: string) => {
@@ -147,8 +148,9 @@ export function RecommendersEditor({ list, onChange, known }: { list: Recommende
       email: k ? cur.email || k.email : was && cur.email === was.email ? undefined : cur.email,
     });
   };
-  const onList = (w: LetterWriter) => list.some((r) => r.writerId === w.id || writerKey(r.name) === writerKey(w.name));
-  const available = known.filter((w) => !onList(w)).sort((a, b) => a.name.localeCompare(b.name));
+  const available = known.filter((w) => !onLetterList(list, w)).sort((a, b) => a.name.localeCompare(b.name));
+  /** Saved person whose email this matches, when the name doesn't. They're saved as one person. */
+  const emailTwin = (r: Recommender) => (r.writerId || !r.email?.trim() ? undefined : known.find((w) => findWriter([w], { name: '', email: r.email })));
   const dupes = new Set(list.map((r) => writerKey(r.name)).filter((k, n, all) => k && all.indexOf(k) !== n));
   return (
     <div className="span-2">
@@ -160,7 +162,7 @@ export function RecommendersEditor({ list, onChange, known }: { list: Recommende
               Name
               <input required value={r.name} onChange={(e) => pickName(r.id, e.target.value)} list="known-recommenders" placeholder="e.g. Dr. Jane Smith" />
               {dupes.has(writerKey(r.name)) ? (
-                <span className="hint danger">Already listed on this application</span>
+                <span className="hint danger">Already listed on this application. Only the first one is kept when you save.</span>
               ) : r.writerId ? (
                 <span className="hint">From your Recommenders list</span>
               ) : r.name.trim() ? (
@@ -174,6 +176,7 @@ export function RecommendersEditor({ list, onChange, known }: { list: Recommende
             <label>
               Email
               <input type="email" value={r.email ?? ''} onChange={(e) => set(r.id, { email: e.target.value })} />
+              {emailTwin(r) && <span className="hint">Same email as {emailTwin(r)!.name} in your list, so they’re kept as one person</span>}
             </label>
             <label>
               Status
@@ -220,27 +223,10 @@ export function RecommendersEditor({ list, onChange, known }: { list: Recommende
           </option>
         ))}
       </datalist>
+      <QuickPick app={{ requirements, recommenders: list }} known={known} onAdd={(w) => onChange(addWriter(list, w, uid))} always />
       <div className="rec-add">
-        {available.length > 0 && (
-          <select
-            aria-label="Add someone from your Recommenders list"
-            value=""
-            onChange={(e) => {
-              const w = known.find((x) => x.id === e.target.value);
-              if (w) onChange([...list, { id: uid(), writerId: w.id, name: w.name, role: w.role, email: w.email, status: 'to-ask' }]);
-            }}
-          >
-            <option value="">Add from your recommenders…</option>
-            {available.map((w) => (
-              <option key={w.id} value={w.id}>
-                {w.name}
-                {w.role ? ` (${w.role})` : ''}
-              </option>
-            ))}
-          </select>
-        )}
         <button type="button" className="btn btn-small" onClick={() => onChange([...list, { id: uid(), name: '', status: 'to-ask' }])}>
-          <Plus size={14} aria-hidden /> {available.length ? 'Someone new' : 'Add recommender'}
+          <Plus size={14} aria-hidden /> Someone new
         </button>
       </div>
     </div>
@@ -250,6 +236,41 @@ export function RecommendersEditor({ list, onChange, known }: { list: Recommende
 // ── Read views on an application card ─────────────────────────────────────
 
 type App = { requirements: Requirement[]; recommenders: Recommender[] };
+
+/**
+ * One-click buttons for saved recommenders who aren't on this application yet,
+ * with a count against how many letters it asks for. On a card it shows only
+ * while letters are still short; in the form (`always`) it's always there.
+ */
+export function QuickPick({ app, known, onAdd, always }: { app: App; known: LetterWriter[]; onAdd: (w: LetterWriter) => void; always?: boolean }) {
+  const list = app.recommenders;
+  const count = app.requirements.find((r) => r.kind === 'recs')?.count;
+  const picked = list.filter((r) => r.status !== 'declined' && r.name.trim()).length;
+  const available = known.filter((w) => !onLetterList(list, w)).sort((a, b) => a.name.localeCompare(b.name));
+  const short = count ? picked < count : list.length === 0;
+  if (!available.length || (!always && !short)) return null;
+  const lead = count
+    ? short
+      ? `${picked} of ${count} ${count === 1 ? 'recommender' : 'recommenders'} picked. Add from your list:`
+      : `All ${count} picked. Add another from your list:`
+    : 'Add from your recommenders:';
+  return (
+    <div className="rec-quick">
+      <p className="muted small">{lead}</p>
+      <div className="rec-chips">
+        {available.map((w) => (
+          <button key={w.id} type="button" className="rec-chip" onClick={() => onAdd(w)} title={[w.role, w.institution, w.email].filter(Boolean).join(' · ') || undefined}>
+            <Plus size={12} aria-hidden />
+            <span>
+              {w.name}
+              {w.role && <span className="muted"> · {w.role}</span>}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /** Requirement checklist with a status picker for each item you prepare yourself. */
 export function RequirementsPanel({ app, onStatus, onEdit, order = REQUIREMENT_KINDS }: { app: App; onStatus: (id: string, s: RequirementStatus) => void; onEdit: () => void; order?: RequirementKind[] }) {
@@ -300,7 +321,21 @@ export function RequirementsPanel({ app, onStatus, onEdit, order = REQUIREMENT_K
 }
 
 /** Who you asked for letters, with status, dates and the thank-you checkbox. */
-export function LettersPanel({ app, onChange, onEdit, now }: { app: App; onChange: (id: string, p: Partial<Recommender>) => void; onEdit: () => void; now: string }) {
+export function LettersPanel({
+  app,
+  onChange,
+  onEdit,
+  now,
+  known = [],
+  onAdd,
+}: {
+  app: App;
+  onChange: (id: string, p: Partial<Recommender>) => void;
+  onEdit: () => void;
+  now: string;
+  known?: LetterWriter[];
+  onAdd?: (r: Recommender) => void;
+}) {
   const need = lettersNeeded(app);
   const wait = waitingOn(app);
   const setStatus = (r: Recommender, status: RecommenderStatus) =>
@@ -353,12 +388,172 @@ export function LettersPanel({ app, onChange, onEdit, now }: { app: App; onChang
         </ul>
       ) : (
         <p className="muted small">
-          {need ? `This needs ${need} ${need === 1 ? 'letter' : 'letters'}. ` : 'No letters listed. '}
-          <button className="link-btn" onClick={onEdit}>
-            Add recommenders
-          </button>
+          {need ? `This needs ${need} ${need === 1 ? 'letter' : 'letters'}.` : 'No letters listed.'}
+          {!onAdd && (
+            <>
+              {' '}
+              <button className="link-btn" onClick={onEdit}>
+                Add recommenders
+              </button>
+            </>
+          )}
         </p>
       )}
+      {onAdd && <AddRecommender app={app} known={known} onAdd={onAdd} />}
     </section>
+  );
+}
+
+/**
+ * "Add recommender" on an application card. Opens a small popup: pick someone
+ * from your list (their details fill in), or enter just a name, role and email.
+ * Someone entered by hand joins your list; someone already on this application
+ * can't be added twice.
+ */
+export function AddRecommender({ app, known, onAdd }: { app: App; known: LetterWriter[]; onAdd: (r: Recommender) => void }) {
+  const [open, setOpen] = useState(false);
+  const [manual, setManual] = useState(false);
+  const [d, setD] = useState({ name: '', role: '', email: '' });
+  const [error, setError] = useState<string | null>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const list = app.recommenders;
+  const count = app.requirements.find((r) => r.kind === 'recs')?.count;
+  const picked = list.filter((r) => r.status !== 'declined' && r.name.trim()).length;
+  const available = known.filter((w) => !onLetterList(list, w)).sort((a, b) => a.name.localeCompare(b.name));
+
+  const close = () => {
+    setOpen(false);
+    setManual(false);
+    setD({ name: '', role: '', email: '' });
+    setError(null);
+  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    const onDown = (e: MouseEvent) => !wrap.current?.contains(e.target as Node) && close();
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onDown);
+    };
+  }, [open]);
+
+  const pick = (w: LetterWriter) => {
+    onAdd({ id: uid(), writerId: w.id, name: w.name, role: w.role, email: w.email, status: 'to-ask' });
+    close();
+  };
+  const twin = d.name.trim() || d.email.trim() ? findWriter(known, { name: d.name, email: d.email }) : undefined;
+  const save = () => {
+    const name = d.name.trim();
+    if (!name) return setError('Add their name.');
+    const probe = twin ?? { id: '', name, email: d.email.trim() || undefined, addedOn: '' };
+    if (onLetterList(list, probe)) return setError(`${twin?.name ?? name} is already on this application.`);
+    if (twin) {
+      onAdd({ id: uid(), writerId: twin.id, name: twin.name, role: twin.role || d.role.trim() || undefined, email: twin.email || d.email.trim() || undefined, status: 'to-ask' });
+    } else {
+      onAdd({ id: uid(), name, role: d.role.trim() || undefined, email: d.email.trim() || undefined, status: 'to-ask' });
+    }
+    close();
+  };
+
+  return (
+    <div className="rec-pop-wrap" ref={wrap}>
+      <div className="rec-pop-bar">
+        {count ? (
+          <span className="muted small">
+            {picked} of {count} {count === 1 ? 'recommender' : 'recommenders'} picked
+          </span>
+        ) : (
+          <span />
+        )}
+        <button type="button" className="btn btn-small" aria-expanded={open} aria-haspopup="dialog" onClick={() => (open ? close() : setOpen(true))}>
+          <Plus size={14} aria-hidden /> Add recommender
+        </button>
+      </div>
+      {open && (
+        <div className="rec-pop" role="dialog" aria-label="Add a recommender">
+          {!manual ? (
+            <>
+              {available.length > 0 ? (
+                <>
+                  <p className="rec-pop-title">From your recommenders</p>
+                  <ul className="rec-pop-list">
+                    {available.map((w) => (
+                      <li key={w.id}>
+                        <button type="button" onClick={() => pick(w)}>
+                          <strong>{w.name}</strong>
+                          {(w.role || w.institution) && <span className="muted small">{[w.role, w.institution].filter(Boolean).join(', ')}</span>}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="muted small rec-pop-title">{known.length ? 'Everyone on your list is already on this one.' : 'No saved recommenders yet.'}</p>
+              )}
+              <button type="button" className="link-btn small rec-pop-manual" onClick={() => setManual(true)}>
+                <Pencil size={14} aria-hidden /> Enter someone manually
+              </button>
+            </>
+          ) : (
+            <div className="rec-pop-form">
+              <label>
+                Name
+                <input
+                  autoFocus
+                  value={d.name}
+                  list="rec-pop-known"
+                  onChange={(e) => {
+                    setD({ ...d, name: e.target.value });
+                    setError(null);
+                  }}
+                  onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), save())}
+                  placeholder="e.g. Dr. Jane Smith"
+                />
+              </label>
+              <datalist id="rec-pop-known">
+                {available.map((w) => (
+                  <option key={w.id} value={w.name} />
+                ))}
+              </datalist>
+              <label>
+                Role
+                <input value={d.role} onChange={(e) => setD({ ...d, role: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), save())} placeholder="e.g. PI of your lab" />
+              </label>
+              <label>
+                Email
+                <input
+                  type="email"
+                  value={d.email}
+                  onChange={(e) => {
+                    setD({ ...d, email: e.target.value });
+                    setError(null);
+                  }}
+                  onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), save())}
+                />
+              </label>
+              {error ? (
+                <p className="hint danger" role="alert">
+                  {error}
+                </p>
+              ) : twin ? (
+                <p className="hint">Matches {twin.name} in your list. Their saved details will be used.</p>
+              ) : d.name.trim() ? (
+                <p className="hint">New: they’ll be added to your Recommenders list too.</p>
+              ) : null}
+              <div className="rec-pop-actions">
+                <button type="button" className="btn btn-small btn-ghost" onClick={() => (available.length ? (setManual(false), setError(null)) : close())}>
+                  {available.length ? 'Back' : 'Cancel'}
+                </button>
+                <button type="button" className="btn btn-small btn-primary" onClick={save}>
+                  Add
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

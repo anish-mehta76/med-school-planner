@@ -191,6 +191,56 @@ function AboutYou({ showRegions }: { showRegions: boolean }) {
 
 const ICON = { true: Check, false: X, undefined: CircleHelp } as const;
 
+const RANK: Record<Verdict, number> = { fits: 0, check: 1, closed: 2, no: 3 };
+
+/** Qualify first, then worth checking; within each, best interest match, then soonest deadline. */
+function byFit<T extends CatalogEntry>(a: { c: T; fit: Fit }, b: { c: T; fit: Fit }): number {
+  return RANK[a.fit.verdict] - RANK[b.fit.verdict] || b.fit.score - a.fit.score || (a.c.deadline ?? '9999').localeCompare(b.c.deadline ?? '9999');
+}
+
+/** The programs you can apply to that you aren't tracking yet, best first. Same order as the Suggested tab. */
+export function topSuggestions<T extends CatalogEntry>(all: T[], me: Me, now: string, trackedIds: Set<string>, n: number): { c: T; fit: Fit }[] {
+  return all
+    .filter((c) => !trackedIds.has(c.id))
+    .map((c) => ({ c, fit: assessFit(c, me, now) }))
+    .filter((r) => r.fit.verdict === 'fits' || r.fit.verdict === 'check')
+    .sort(byFit)
+    .slice(0, n);
+}
+
+/** A short Suggested card for the Dashboard: name, money and deadline, verdict, and what matched. */
+export function SuggestionTile<T extends CatalogEntry>({ c, fit, now, extra, onOpen }: { c: T; fit: Fit; now: string; extra?: string; onOpen: () => void }) {
+  const misses = fit.checks.filter((x) => x.ok !== true).slice(0, 1);
+  const hits = fit.checks.filter((x) => x.ok === true).slice(0, 2);
+  return (
+    <li className="sg-tile">
+      <button type="button" className="sg-tile-btn" onClick={onOpen}>
+        <span className="sg-tile-head">
+          <strong>{c.name}</strong>
+          <VerdictTag fit={fit} />
+        </span>
+        <span className="muted small">{c.host}</span>
+        {extra && <span className="muted small">{extra}</span>}
+        <span className="muted small num">
+          {summary(c, now, !extra)}
+          {c.deadline && c.deadline >= now && !c.rolling && ` (${dueLabel(c.deadline, now).toLowerCase()})`}
+        </span>
+        <ul className="sg-checks">
+          {[...hits, ...misses].map((x) => {
+            const I = ICON[String(x.ok) as 'true' | 'false' | 'undefined'];
+            return (
+              <li key={x.text} className={x.ok === true ? 'ok' : x.ok === false ? 'no' : 'unk'}>
+                <I size={14} aria-hidden />
+                {x.text}
+              </li>
+            );
+          })}
+        </ul>
+      </button>
+    </li>
+  );
+}
+
 /**
  * Programs from the built-in list ranked for you: ones you qualify for first,
  * then ones worth checking, sorted by how well they match your interests and
@@ -220,11 +270,10 @@ export function SuggestedView<T extends CatalogEntry>({
 
   const rated = useMemo(() => all.map((c) => ({ c, fit: assessFit(c, me, now) })), [all, me, now]);
   const count = (v: Verdict) => rated.filter((r) => r.fit.verdict === v).length;
-  const rank: Record<Verdict, number> = { fits: 0, check: 1, closed: 2, no: 3 };
   const list = rated
     .filter((r) => (show === 'open' ? r.fit.verdict === 'fits' || r.fit.verdict === 'check' : r.fit.verdict === show))
     .filter((r) => !onlyInterests || !me.prefs.interests.length || r.fit.interestHits.length > 0)
-    .sort((a, b) => rank[a.fit.verdict] - rank[b.fit.verdict] || b.fit.score - a.fit.score || (a.c.deadline ?? '9999').localeCompare(b.c.deadline ?? '9999'));
+    .sort(byFit);
 
   return (
     <>

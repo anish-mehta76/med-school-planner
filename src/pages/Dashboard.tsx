@@ -4,7 +4,12 @@ import { Area as ChartArea, AreaChart, CartesianGrid, Legend, ResponsiveContaine
 import { useAnalysis } from '../engine/useAnalysis';
 import { AREA_CATEGORIES } from '../data/benchmarks';
 import { AreaBar, Empty, GapCard } from '../components/ui';
-import { OpportunityCard } from '../components/OpportunityCard';
+import { SuggestionTile, topSuggestions, useMe } from '../components/Programs';
+import { INTERNSHIP_CATALOG } from '../data/internshipCatalog';
+import { AWARD_CATALOG } from '../data/awardCatalog';
+import type { CatalogEntry } from '../data/catalog';
+import type { Fit } from '../engine/fit';
+import { localDate } from '../store/useStore';
 import ResearchOutreach from '../components/ResearchOutreach';
 import type { AppState, Area } from '../types';
 import { CountUp, ReadinessRadar, Ring, SEVERITY_COLOR, StackBar, Toggle } from '../components/viz';
@@ -55,8 +60,38 @@ function perMonth(data: ReturnType<typeof cumulative>) {
 
 const hrsTick = (n: number) => n.toLocaleString('en-US');
 
+function Picks<T extends CatalogEntry>({ title, page, go, picks, extra }: { title: string; page: string; go: (p: string) => void; picks: { c: T; fit: Fit }[]; extra?: (c: T) => string | undefined }) {
+  const now = localDate();
+  return (
+    <div className="sg-col">
+      <div className="sg-col-head">
+        <h3>{title}</h3>
+        <button className="link" onClick={() => go(page)}>
+          See all <ArrowRight size={16} aria-hidden />
+        </button>
+      </div>
+      {picks.length ? (
+        <ul className="sg-tiles">
+          {picks.map(({ c, fit }) => (
+            <SuggestionTile key={c.id} c={c} fit={fit} now={now} extra={extra?.(c)} onOpen={() => go(page)} />
+          ))}
+        </ul>
+      ) : (
+        <p className="muted small">Nothing new to suggest. You’re tracking everything that fits, or nothing is open right now.</p>
+      )}
+    </div>
+  );
+}
+
 export default function Dashboard({ go }: { go: (page: string) => void }) {
-  const { state, areas, gaps, ranked, months, mentorSuggestions } = useAnalysis();
+  const { state, areas, gaps, months, mentorSuggestions } = useAnalysis();
+  const me = useMe();
+  const today = localDate();
+  const internshipPicks = useMemo(
+    () => topSuggestions(INTERNSHIP_CATALOG, me, today, new Set(state.internships.map((i) => i.catalogId).filter((x): x is string => !!x)), 3),
+    [me, today, state.internships],
+  );
+  const awardPicks = useMemo(() => topSuggestions(AWARD_CATALOG, me, today, new Set(state.awards.map((a) => a.catalogId).filter((x): x is string => !!x)), 3), [me, today, state.awards]);
   const data = useMemo(() => cumulative(state), [state]);
   const [view, setView] = useState<'bars' | 'radar'>('bars');
   const [mode, setMode] = useState<'total' | 'month'>('total');
@@ -296,14 +331,11 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
       <section className="card">
         <div className="card-head">
           <h2>Recommended for you</h2>
-          <button className="link" onClick={() => go('internships/suggested')}>
-            Internships that fit you <ArrowRight size={16} aria-hidden />
-          </button>
         </div>
-        <div className="opp-grid">
-          {ranked.slice(0, 3).map((r) => (
-            <OpportunityCard key={r.opp.id} r={r} compact />
-          ))}
+        <p className="muted small">Programs you can apply to and aren’t tracking yet, ranked the same way as the Suggested tabs.</p>
+        <div className="sg-cols">
+          <Picks title="Internships" page="internships/suggested" go={go} picks={internshipPicks} extra={(c) => c.compensation} />
+          <Picks title="Awards & grants" page="awards/suggested" go={go} picks={awardPicks} />
         </div>
       </section>
     </div>
