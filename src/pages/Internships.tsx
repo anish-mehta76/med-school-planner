@@ -22,7 +22,7 @@ import {
   withStatus,
 } from '../engine/internships';
 import { Empty, Modal } from '../components/ui';
-import { addWriter, syncWriters } from '../engine/letterWriters';
+import { syncWriters } from '../engine/letterWriters';
 import { ProgramLookup, SuggestedView } from '../components/Programs';
 import { LetterWriters } from '../components/LetterWriters';
 import { INTERNSHIP_CATALOG, internshipFromCatalog, type CatalogInternship } from '../data/internshipCatalog';
@@ -368,7 +368,7 @@ function InternshipCard({ i, open, onToggle, onEdit, now }: { i: Internship; ope
 
           <div className="int-grid">
             <RequirementsPanel app={i} onStatus={setReq} onEdit={onEdit} />
-            <LettersPanel app={i} onChange={setRec} onEdit={onEdit} now={now} known={letterWriters} onAdd={(w) => patch(i.id, (x) => ({ ...x, recommenders: addWriter(x.recommenders, w, uid) }))} />
+            <LettersPanel app={i} onChange={setRec} onEdit={onEdit} now={now} known={letterWriters} onAdd={(r) => setState((s) => syncWriters({ ...s, internships: s.internships.map((x) => (x.id === i.id ? { ...x, recommenders: [...x.recommenders, r] } : x)) }, today(), uid))} />
           </div>
 
           <dl className="facts int-facts">

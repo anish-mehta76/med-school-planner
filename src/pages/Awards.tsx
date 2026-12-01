@@ -33,7 +33,7 @@ import { ProgramLookup, SuggestedView } from '../components/Programs';
 import { LetterWriters } from '../components/LetterWriters';
 import { Ext, LettersPanel, Progress, RecommendersEditor, RequirementsEditor, RequirementsPanel } from '../components/ApplicationEditors';
 import { Empty, Modal } from '../components/ui';
-import { addWriter, syncWriters } from '../engine/letterWriters';
+import { syncWriters } from '../engine/letterWriters';
 import { formatDate, formatDateShort } from '../lib/format';
 import { StackBar, Timeline } from '../components/viz';
 
@@ -454,7 +454,7 @@ function AwardCard({ a, open, onToggle, onEdit, now, year }: { a: Award; open: b
 
           <div className="int-grid">
             <RequirementsPanel app={a} onStatus={setReq} onEdit={onEdit} order={AWARD_REQUIREMENT_KINDS} />
-            <LettersPanel app={a} onChange={setRec} onEdit={onEdit} now={now} known={letterWriters} onAdd={(w) => patch(a.id, (x) => ({ ...x, recommenders: addWriter(x.recommenders, w, uid) }))} />
+            <LettersPanel app={a} onChange={setRec} onEdit={onEdit} now={now} known={letterWriters} onAdd={(r) => setState((s) => syncWriters({ ...s, awards: s.awards.map((x) => (x.id === a.id ? { ...x, recommenders: [...x.recommenders, r] } : x)) }, today(), uid))} />
           </div>
 
           <dl className="facts int-facts">
