@@ -22,7 +22,7 @@ import {
   withStatus,
 } from '../engine/internships';
 import { Empty, Modal } from '../components/ui';
-import { syncWriters } from '../engine/letterWriters';
+import { addWriter, syncWriters } from '../engine/letterWriters';
 import { ProgramLookup, SuggestedView } from '../components/Programs';
 import { LetterWriters } from '../components/LetterWriters';
 import { INTERNSHIP_CATALOG, internshipFromCatalog, type CatalogInternship } from '../data/internshipCatalog';
@@ -242,7 +242,7 @@ function InternshipForm({ initial, onClose, onDelete }: { initial: Internship; o
       <RequirementsEditor list={i.requirements} onChange={(l) => set('requirements', l)} />
 
       <h3 className="form-section span-2">Letters</h3>
-      <RecommendersEditor list={i.recommenders} onChange={(l) => set('recommenders', l)} known={letterWriters} />
+      <RecommendersEditor list={i.recommenders} onChange={(l) => set('recommenders', l)} known={letterWriters} requirements={i.requirements} />
 
       <h3 className="form-section span-2">Notes</h3>
       <label className="span-2">
@@ -293,6 +293,7 @@ function DateLine({ i, now }: { i: Internship; now: string }) {
 }
 
 function InternshipCard({ i, open, onToggle, onEdit, now }: { i: Internship; open: boolean; onToggle: () => void; onEdit: () => void; now: string }) {
+  const { letterWriters } = useStore();
   const m = materials(i);
   const need = lettersNeeded(i);
   const wait = waitingOn(i);
@@ -367,7 +368,7 @@ function InternshipCard({ i, open, onToggle, onEdit, now }: { i: Internship; ope
 
           <div className="int-grid">
             <RequirementsPanel app={i} onStatus={setReq} onEdit={onEdit} />
-            <LettersPanel app={i} onChange={setRec} onEdit={onEdit} now={now} />
+            <LettersPanel app={i} onChange={setRec} onEdit={onEdit} now={now} known={letterWriters} onAdd={(w) => patch(i.id, (x) => ({ ...x, recommenders: addWriter(x.recommenders, w, uid) }))} />
           </div>
 
           <dl className="facts int-facts">

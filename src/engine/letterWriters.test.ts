@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { AppState, Recommender } from '../types';
+import type { AppState, LetterWriter, Recommender } from '../types';
 import { defaultState, normalize } from '../store/useStore';
-import { findWriter, lettersBy, syncWriters, updateWriter, writerKey } from './letterWriters';
+import { addWriter, findWriter, lettersBy, onLetterList, syncWriters, updateWriter, writerKey } from './letterWriters';
 
 let n = 0;
 const id = () => `w${++n}`;
@@ -76,5 +76,37 @@ describe('recommender list', () => {
     const s = normalize(old);
     expect(s.letterWriters.map((w) => w.name)).toEqual(['Dr. Lee']);
     expect(normalize(s).letterWriters).toHaveLength(1);
+  });
+});
+
+describe('adding a saved recommender to an application', () => {
+  const jane: LetterWriter = { id: 'w1', name: 'Dr. Jane Smith', role: 'PI', email: 'jsmith@jhu.edu', addedOn: '2026-11-01' };
+  let n = 0;
+  const id = () => `r${++n}`;
+
+  it('fills in their details and links them', () => {
+    expect(addWriter([], jane, id)).toEqual([{ id: 'r1', writerId: 'w1', name: 'Dr. Jane Smith', role: 'PI', email: 'jsmith@jhu.edu', status: 'to-ask' }]);
+  });
+
+  it('never adds the same person twice', () => {
+    const typed: Recommender[] = [{ id: 'x', name: 'jane smith', status: 'to-ask' }];
+    expect(addWriter(typed, jane, id)).toBe(typed);
+    const byEmail: Recommender[] = [{ id: 'x', name: 'J. Smith', email: 'JSmith@jhu.edu ', status: 'asked' }];
+    expect(addWriter(byEmail, jane, id)).toBe(byEmail);
+    const linked: Recommender[] = [{ id: 'x', writerId: 'w1', name: 'Jane', status: 'asked' }];
+    expect(onLetterList(linked, jane)).toBe(true);
+  });
+});
+
+describe('one letter per person on an application', () => {
+  it('drops a second copy of the same person when saving', () => {
+    const s = syncWriters(
+      withApps([[rec({ name: 'Dr. Jane Smith', status: 'asked' }), rec({ name: 'jane smith' }), rec({ name: 'Bob Lee' })]]),
+      '2026-12-01',
+      id,
+    );
+    expect(s.internships[0].recommenders.map((r) => r.name)).toEqual(['Dr. Jane Smith', 'Bob Lee']);
+    expect(s.internships[0].recommenders[0].status).toBe('asked');
+    expect(s.letterWriters).toHaveLength(2);
   });
 });

@@ -4759,6 +4759,39 @@ button.pipe-step:hover {
 .hint.danger {
   color: var(--behind);
 }
+.rec-quick {
+  margin-top: var(--sp-2);
+}
+.rec-quick p {
+  margin: 0 0 var(--sp-1);
+}
+.rec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+.rec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  text-align: left;
+}
+.rec-chip svg {
+  flex: none;
+}
+.rec-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 @media (max-width: 760px) {
   .rec-toolbar {
     flex-direction: column;

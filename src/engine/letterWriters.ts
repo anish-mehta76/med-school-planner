@@ -67,10 +67,16 @@ export function syncWriters(state: AppState, today: string, makeId: () => string
     return { ...r, writerId: w.id, role: fill(r.role || undefined, w.role), email: fill(r.email || undefined, w.email) };
   };
 
+  /** Links each letter, and keeps one letter per person on an application (the first one listed). */
+  const linkAll = (list: Recommender[]) => {
+    const seen = new Set<string>();
+    return list.map(link).filter((r) => !r.writerId || (!seen.has(r.writerId) && !!seen.add(r.writerId)));
+  };
+
   return {
     ...state,
-    internships: state.internships.map((i) => ({ ...i, recommenders: i.recommenders.map(link) })),
-    awards: state.awards.map((a) => ({ ...a, recommenders: a.recommenders.map(link) })),
+    internships: state.internships.map((i) => ({ ...i, recommenders: linkAll(i.recommenders) })),
+    awards: state.awards.map((a) => ({ ...a, recommenders: linkAll(a.recommenders) })),
     letterWriters: writers,
   };
 }
@@ -89,4 +95,15 @@ export function updateWriter(state: AppState, w: LetterWriter): AppState {
 /** How many letters someone is on, across internships and awards. */
 export function lettersBy(state: Pick<AppState, 'internships' | 'awards'>, writerId: string): number {
   return [...state.internships, ...state.awards].reduce((n, x) => n + x.recommenders.filter((r) => r.writerId === writerId).length, 0);
+}
+
+/** Whether this saved person is already on an application's letter list. */
+export function onLetterList(list: Recommender[], w: LetterWriter): boolean {
+  return list.some((r) => r.writerId === w.id || writerKey(r.name) === writerKey(w.name) || sameEmail(r.email, w.email));
+}
+
+/** Adds a saved person to a letter list with their details filled in. Does nothing if they're already on it. */
+export function addWriter(list: Recommender[], w: LetterWriter, makeId: () => string): Recommender[] {
+  if (onLetterList(list, w)) return list;
+  return [...list, { id: makeId(), writerId: w.id, name: w.name, role: w.role, email: w.email, status: 'to-ask' }];
 }

@@ -33,7 +33,7 @@ import { ProgramLookup, SuggestedView } from '../components/Programs';
 import { LetterWriters } from '../components/LetterWriters';
 import { Ext, LettersPanel, Progress, RecommendersEditor, RequirementsEditor, RequirementsPanel } from '../components/ApplicationEditors';
 import { Empty, Modal } from '../components/ui';
-import { syncWriters } from '../engine/letterWriters';
+import { addWriter, syncWriters } from '../engine/letterWriters';
 import { formatDate, formatDateShort } from '../lib/format';
 import { StackBar, Timeline } from '../components/viz';
 
@@ -287,7 +287,7 @@ function AwardForm({ initial, onClose, onDelete }: { initial: Award; onClose: ()
       <RequirementsEditor list={a.requirements} onChange={(l) => set('requirements', l)} kinds={AWARD_REQUIREMENT_KINDS} hint="Pick everything that applies. You can add more than one essay." />
 
       <h3 className="form-section span-2">Letters</h3>
-      <RecommendersEditor list={a.recommenders} onChange={(l) => set('recommenders', l)} known={letterWriters} />
+      <RecommendersEditor list={a.recommenders} onChange={(l) => set('recommenders', l)} known={letterWriters} requirements={a.requirements} />
 
       <h3 className="form-section span-2">If you win</h3>
       <div className="span-2">
@@ -373,6 +373,7 @@ function Fact({ label, children, prose }: { label: string; children: React.React
 }
 
 function AwardCard({ a, open, onToggle, onEdit, now, year }: { a: Award; open: boolean; onToggle: () => void; onEdit: () => void; now: string; year?: ClassYear }) {
+  const { letterWriters } = useStore();
   const m = materials(a);
   const need = lettersNeeded(a);
   const wait = waitingOn(a);
@@ -453,7 +454,7 @@ function AwardCard({ a, open, onToggle, onEdit, now, year }: { a: Award; open: b
 
           <div className="int-grid">
             <RequirementsPanel app={a} onStatus={setReq} onEdit={onEdit} order={AWARD_REQUIREMENT_KINDS} />
-            <LettersPanel app={a} onChange={setRec} onEdit={onEdit} now={now} />
+            <LettersPanel app={a} onChange={setRec} onEdit={onEdit} now={now} known={letterWriters} onAdd={(w) => patch(a.id, (x) => ({ ...x, recommenders: addWriter(x.recommenders, w, uid) }))} />
           </div>
 
           <dl className="facts int-facts">
