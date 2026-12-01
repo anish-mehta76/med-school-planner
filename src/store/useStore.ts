@@ -5,6 +5,7 @@ import { DEFAULT_WEIGHTS } from '../engine/mentorScore';
 import { toOutreachStatus } from '../engine/outreach';
 import { saveFile } from '../lib/saveFile';
 import { mentorsOf, programsOf } from '../data/researchData';
+import { syncWriters } from '../engine/letterWriters';
 
 /** Never change this: a new key would hide every saved browser's data after the next deploy. */
 export const STORAGE_KEY = 'med-school-planner:v1';
@@ -24,6 +25,8 @@ export function defaultState(): AppState {
     programStatus: {},
     scoreWeights: DEFAULT_WEIGHTS,
     internships: [],
+    awards: [],
+    letterWriters: [],
   };
 }
 
@@ -32,7 +35,7 @@ export function normalize(raw: unknown): AppState {
   const base = defaultState();
   if (!raw || typeof raw !== 'object') return base;
   const s = raw as Partial<AppState>;
-  return {
+  const state: AppState = {
     version: 1,
     profile: { ...base.profile, ...s.profile },
     academics: { ...base.academics, ...s.academics, prereqs: { ...base.academics.prereqs, ...s.academics?.prereqs } },
@@ -49,7 +52,11 @@ export function normalize(raw: unknown): AppState {
     programs: validList(s.programs, () => true),
     planner: validPlanner(s.planner),
     internships: normalizeInternships(s.internships),
+    awards: normalizeAwards(s.awards),
+    letterWriters: [],
   };
+  const writers = Array.isArray(s.letterWriters) ? s.letterWriters.filter((w) => w && typeof w.id === 'string' && typeof w.name === 'string') : [];
+  return syncWriters({ ...state, letterWriters: writers }, localDate(), uid);
 }
 
 /** Keeps a saved list only if every entry has an id and a name. */
@@ -82,6 +89,25 @@ function normalizeInternships(raw: AppState['internships'] | undefined): AppStat
       status: x.status ?? 'interested',
       requirements: Array.isArray(x.requirements) ? x.requirements : [],
       recommenders: Array.isArray(x.recommenders) ? x.recommenders : [],
+      log: Array.isArray(x.log) ? x.log : [],
+      createdAt: x.createdAt ?? '',
+    }));
+}
+
+/** Keeps awards that have an id and name, filling in lists older saves may lack. */
+function normalizeAwards(raw: AppState['awards'] | undefined): AppState['awards'] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((x) => x && typeof x.id === 'string' && typeof x.name === 'string')
+    .map((x) => ({
+      ...x,
+      funder: x.funder ?? '',
+      description: x.description ?? '',
+      status: x.status ?? 'interested',
+      classYears: Array.isArray(x.classYears) ? x.classYears : [],
+      requirements: Array.isArray(x.requirements) ? x.requirements : [],
+      recommenders: Array.isArray(x.recommenders) ? x.recommenders : [],
+      obligations: Array.isArray(x.obligations) ? x.obligations : [],
       log: Array.isArray(x.log) ? x.log : [],
       createdAt: x.createdAt ?? '',
     }));
