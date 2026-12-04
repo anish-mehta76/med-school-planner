@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-30",
+  "syncedAt": "2026-12-04",
   "terms": [
     "Fall 2025",
     "Fall 2026",
@@ -9107,7 +9107,8 @@
       ],
       "writingIntensive": false,
       "posTags": [
-        "BMEIMMU"
+        "BMEIMMU",
+        "BIOLUL"
       ],
       "term": null,
       "prereqText": "Students may receive credit for EN.550.413/EN.553.413 or EN.553.613, but not both. EN.553.112 OR EN.553.310 OR EN.553.311 OR EN.553.420 OR EN.553.421",
@@ -12231,7 +12232,8 @@
         "CSCIRSNG",
         "BMENE",
         "ROBORMCC",
-        "ROBORMSS"
+        "ROBORMSS",
+        "BMEBDS"
       ],
       "term": null,
       "prereqText": "Students can receive credit for EN.601.482 or EN.601.682, but not both EN.601.226 AND (AS.110.201 OR AS.110.212 OR EN.553.291 OR EN.553.295) AND (EN.553.211 OR EN.553.310 OR EN.553.311 OR EN.553.420 OR EN.553.421) AND (AS.110.107 OR AS.110.109 OR AS.110.113); Strongly recommended courses: Python, Machine Learning, Statistics, Calc III",
