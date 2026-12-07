@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-04",
+  "syncedAt": "2026-12-07",
   "terms": [
     "Fall 2025",
     "Fall 2026",
@@ -9690,7 +9690,7 @@
       "writingIntensive": false,
       "posTags": [],
       "term": "S",
-      "prereqText": "Students must have completed Lab Safety training prior to registering for this class. To access the tutorial, login to myLearning and enter 458083 in the Search box to locate the appropriate module. EN.560.250 AND EN.500.113",
+      "prereqText": "Students must have completed Lab Safety training prior to registering for this class. To access the tutorial, login to myLearning and enter 458083 in the Search box to locate the appropriate module. AS.110.202 AND (EN.553.291 OR (AS.110.201 AND AS.110.302)) AND AS.173.111 AND EN.500.113",
       "lastOffered": "Spring 2027",
       "offered": [
         "Spring 2025",
@@ -9742,6 +9742,7 @@
         "ENGYTECH"
       ],
       "term": "S",
+      "prereqText": "AS.110.202 AND (EN.553.291 OR (AS.110.201 AND AS.110.302)) AND AS.173.111 AND EN.500.113",
       "lastOffered": "Spring 2027",
       "offered": [
         "Spring 2025",
