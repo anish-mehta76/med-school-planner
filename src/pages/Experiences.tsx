@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { FolderOpen, Plus, Star, X } from 'lucide-react';
-import type { Category, Experience } from '../types';
+import { BadgeCheck, FolderOpen, Plus, Star, X } from 'lucide-react';
+import type { Category, ClubPosition, Experience } from '../types';
 import { localDate, setState, uid, useStore } from '../store/useStore';
 import { AMCAS_DESC_LIMIT, AMCAS_MAX_ENTRIES, CATEGORY_LABELS } from '../data/benchmarks';
 import { amcasSlots, experienceHours } from '../engine/gaps';
+import { clubKey, looksLikeLeadership, POSITION_SUGGESTIONS, savePosition, sortPositions } from '../engine/positions';
 import { Empty, Modal } from '../components/ui';
 import { formatDate, formatHours, formatMonth } from '../lib/format';
 import { MiniBars, StackBar } from '../components/viz';
@@ -59,7 +60,19 @@ function save(e: Experience, before?: Experience) {
   if (old && old !== e.description.trim()) {
     e = { ...e, descriptionHistory: [...(e.descriptionHistory ?? []), { date: today(), text: before!.description }] };
   }
-  upsert({ ...e, group: e.group?.trim() || undefined });
+  const group = e.group?.trim() || undefined;
+  upsert({ ...e, group });
+  const from = before?.group?.trim() ? clubKey(before.group) : '';
+  const to = group ? clubKey(group) : '';
+  if (from && to && from !== to) {
+    // Renaming a club's last entry renames the club: bring its positions along.
+    setState((s) => {
+      const pos = s.clubPositions ?? {};
+      if (!pos[from] || pos[to] || s.experiences.some((x) => x.group && clubKey(x.group) === from)) return s;
+      const { [from]: moved, ...rest } = pos;
+      return { ...s, clubPositions: { ...rest, [to]: moved } };
+    });
+  }
 }
 
 function upsert(e: Experience) {
@@ -250,6 +263,189 @@ function LogHours({ exp, onClose }: { exp: Experience; onClose: () => void }) {
   );
 }
 
+function setPositions(key: string, list: ClubPosition[]) {
+  setState((s) => {
+    const { [key]: _, ...rest } = s.clubPositions ?? {};
+    return { ...s, clubPositions: list.length ? { ...rest, [key]: list } : rest };
+  });
+}
+
+const positionSpan = (p: ClubPosition) => `${formatMonth(p.startDate)} – ${p.endDate ? formatMonth(p.endDate) : 'present'}`;
+
+function blankPosition(): ClubPosition {
+  return { id: uid(), title: '', startDate: today(), leadership: true };
+}
+
+function Positions({ club, onClose }: { club: string; onClose: () => void }) {
+  const key = clubKey(club);
+  const list = sortPositions(useStore().clubPositions?.[key] ?? []);
+  const [p, setP] = useState<ClubPosition>(blankPosition);
+  const [ongoing, setOngoing] = useState(true);
+  const [keepOthers, setKeepOthers] = useState(false);
+  const [leadTouched, setLeadTouched] = useState(false);
+  const editingExisting = list.some((x) => x.id === p.id);
+  const current = list.filter((x) => !x.endDate && x.id !== p.id);
+  const willEnd = !editingExisting && ongoing && !keepOthers ? current.filter((x) => x.startDate <= p.startDate) : [];
+
+  const reset = () => {
+    setP(blankPosition());
+    setOngoing(true);
+    setKeepOthers(false);
+    setLeadTouched(false);
+  };
+  const edit = (x: ClubPosition) => {
+    setP(x);
+    setOngoing(!x.endDate);
+    setKeepOthers(false);
+    setLeadTouched(true);
+  };
+  const remove = (x: ClubPosition) => {
+    if (confirm(`Remove "${x.title}" from ${club}?`)) {
+      setPositions(key, list.filter((y) => y.id !== x.id));
+      if (x.id === p.id) reset();
+    }
+  };
+
+  return (
+    <div className="positions">
+      {list.length > 0 ? (
+        <ol className="positions-list">
+          {list.map((x) => (
+            <li key={x.id} className={x.endDate ? 'past' : 'current'}>
+              <div>
+                <strong>{x.title}</strong>
+                {!x.endDate && <span className="tag">Current</span>}
+                {x.leadership && <span className="tag">Leadership</span>}
+                <p className="muted small">{positionSpan(x)}</p>
+              </div>
+              <div className="positions-actions">
+                <button type="button" className="btn btn-small btn-ghost" onClick={() => edit(x)} aria-label={`Edit ${x.title}`}>
+                  Edit
+                </button>
+                <button type="button" className="btn-icon" onClick={() => remove(x)} aria-label={`Remove ${x.title}`}>
+                  <X size={16} aria-hidden />
+                </button>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="muted">No positions yet. Start with where you are now, e.g. General member, and add officer roles as you take them on.</p>
+      )}
+
+      <form
+        className="form"
+        onSubmit={(ev) => {
+          ev.preventDefault();
+          const saved = { ...p, title: p.title.trim(), endDate: ongoing ? undefined : p.endDate };
+          setPositions(key, savePosition(list, saved, keepOthers));
+          reset();
+        }}
+      >
+        <h4 className="span-2">{editingExisting ? `Edit ${p.title || 'position'}` : 'Add a position'}</h4>
+        <label className="span-2">
+          Position
+          <input
+            required
+            value={p.title}
+            list="position-titles"
+            placeholder="e.g. Treasurer"
+            onChange={(ev) => {
+              const title = ev.target.value;
+              setP((x) => ({ ...x, title, leadership: leadTouched ? x.leadership : looksLikeLeadership(title) }));
+            }}
+          />
+          <datalist id="position-titles">
+            {POSITION_SUGGESTIONS.map((t) => (
+              <option key={t} value={t} />
+            ))}
+          </datalist>
+        </label>
+        <label>
+          Start date
+          <input type="date" required value={p.startDate} onChange={(ev) => setP((x) => ({ ...x, startDate: ev.target.value }))} />
+        </label>
+        <label>
+          End date
+          <input
+            type="date"
+            required={!ongoing}
+            disabled={ongoing}
+            min={p.startDate}
+            value={p.endDate ?? ''}
+            onChange={(ev) => setP((x) => ({ ...x, endDate: ev.target.value || undefined }))}
+          />
+        </label>
+        <label className="check span-2">
+          <input type="checkbox" checked={ongoing} onChange={(ev) => setOngoing(ev.target.checked)} />I hold this position now
+        </label>
+        <label className="check span-2">
+          <input
+            type="checkbox"
+            checked={p.leadership}
+            onChange={(ev) => {
+              setLeadTouched(true);
+              setP((x) => ({ ...x, leadership: ev.target.checked }));
+            }}
+          />
+          Leadership role (officer, chair, coordinator, founder)
+        </label>
+        {!editingExisting && ongoing && current.length > 0 && (
+          <label className="check span-2">
+            <input type="checkbox" checked={keepOthers} onChange={(ev) => setKeepOthers(ev.target.checked)} />I still hold{' '}
+            {current.map((x) => x.title).join(' and ')} too
+          </label>
+        )}
+        {willEnd.length > 0 && p.title.trim() && (
+          <p className="hint span-2">
+            {willEnd.map((x) => x.title).join(' and ')} will move to past positions, ending {formatDate(p.startDate)}.
+          </p>
+        )}
+        <div className="form-actions span-2">
+          {editingExisting ? (
+            <button type="button" className="btn spacer" onClick={reset}>
+              Cancel edit
+            </button>
+          ) : (
+            <button type="button" className="btn spacer" onClick={onClose}>
+              Done
+            </button>
+          )}
+          <button type="submit" className="btn btn-primary">
+            {editingExisting ? 'Save position' : 'Add position'}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+/** One line for the club header: current position(s), then the most recent past one. */
+function PositionSummary({ list }: { list: ClubPosition[] }) {
+  if (!list.length) return null;
+  const sorted = sortPositions(list);
+  const now = sorted.filter((p) => !p.endDate);
+  const past = sorted.filter((p) => p.endDate);
+  return (
+    <p className="exp-positions small">
+      <BadgeCheck size={14} aria-hidden />
+      {now.length > 0 ? (
+        <span>
+          <strong>{now.map((p) => p.title).join(', ')}</strong>
+          <span className="muted"> since {formatMonth(now.reduce((m, p) => (p.startDate < m ? p.startDate : m), now[0].startDate))}</span>
+        </span>
+      ) : (
+        <span className="muted">No current position</span>
+      )}
+      {past.length > 0 && (
+        <span className="muted">
+          · previously {past[0].title} ({positionSpan(past[0])}){past.length > 1 && ` and ${past.length - 1} more`}
+        </span>
+      )}
+    </p>
+  );
+}
+
 const span = (e: Experience) => `${formatMonth(e.startDate)} – ${e.ongoing ? 'present' : e.endDate ? formatMonth(e.endDate) : 'end date not set'}`;
 const latest = (list: Experience[]) => list.reduce((m, e) => (e.startDate > m ? e.startDate : m), '');
 
@@ -305,15 +501,39 @@ function ExpCard({ e, inGroup, onLog, onEdit }: { e: Experience; inGroup?: boole
   );
 }
 
-type HistoryEvent = { date: string; exp: Experience; kind: 'session' | 'start' | 'end' | 'desc'; hours?: number; text?: string };
+type HistoryEvent =
+  | { date: string; exp: Experience; kind: 'session' | 'start' | 'end' | 'desc'; hours?: number; text?: string }
+  | { date: string; exp?: undefined; kind: 'role-start' | 'role-end'; club: string; title: string; hours?: undefined; text?: undefined };
 
-function History({ list, onEdit }: { list: Experience[]; onEdit: (e: Experience) => void }) {
-  const events: HistoryEvent[] = list.flatMap((e) => [
-    { date: e.startDate, exp: e, kind: 'start' as const, text: e.description },
-    ...(!e.ongoing && e.endDate ? [{ date: e.endDate, exp: e, kind: 'end' as const }] : []),
-    ...e.logs.map((l) => ({ date: l.date, exp: e, kind: 'session' as const, hours: l.hours, text: l.note })),
-    ...(e.descriptionHistory ?? []).map((d) => ({ date: d.date, exp: e, kind: 'desc' as const, text: d.text })),
-  ]);
+function History({
+  list,
+  positions,
+  onEdit,
+  onPositions,
+}: {
+  list: Experience[];
+  positions: Record<string, ClubPosition[]>;
+  onEdit: (e: Experience) => void;
+  onPositions: (club: string) => void;
+}) {
+  // Clubs shown in this (possibly filtered) list, by key → display name.
+  const clubs = new Map<string, string>();
+  for (const e of list) if (e.group?.trim()) clubs.set(clubKey(e.group), e.group.trim());
+  const roleEvents: HistoryEvent[] = [...clubs].flatMap(([key, club]) =>
+    (positions[key] ?? []).flatMap((p) => [
+      { date: p.startDate, kind: 'role-start' as const, club, title: p.title },
+      ...(p.endDate ? [{ date: p.endDate, kind: 'role-end' as const, club, title: p.title }] : []),
+    ]),
+  );
+  const events: HistoryEvent[] = [
+    ...roleEvents,
+    ...list.flatMap((e): HistoryEvent[] => [
+      { date: e.startDate, exp: e, kind: 'start' as const, text: e.description },
+      ...(!e.ongoing && e.endDate ? [{ date: e.endDate, exp: e, kind: 'end' as const }] : []),
+      ...e.logs.map((l) => ({ date: l.date, exp: e, kind: 'session' as const, hours: l.hours, text: l.note })),
+      ...(e.descriptionHistory ?? []).map((d) => ({ date: d.date, exp: e, kind: 'desc' as const, text: d.text })),
+    ]),
+  ];
   events.sort((a, b) => b.date.localeCompare(a.date));
   if (events.length === 0) return <Empty>Nothing to show for this filter yet.</Empty>;
 
@@ -323,7 +543,7 @@ function History({ list, onEdit }: { list: Experience[]; onEdit: (e: Experience)
     if (months.at(-1)?.key !== key) months.push({ key, items: [] });
     months.at(-1)!.items.push(ev);
   }
-  const label = { start: 'Started', end: 'Ended', session: 'Logged', desc: 'Revised description' };
+  const label = { start: 'Started', end: 'Ended', session: 'Logged', desc: 'Revised description', 'role-start': 'Became', 'role-end': 'Stepped down as' };
 
   return (
     <div className="history">
@@ -337,8 +557,19 @@ function History({ list, onEdit }: { list: Experience[]; onEdit: (e: Experience)
             </h3>
             <ol>
               {m.items.map((ev, i) => (
-                <li key={`${ev.exp.id}-${ev.kind}-${i}`} className={`history-item history-${ev.kind}`}>
+                <li key={`${ev.exp ? ev.exp.id : ev.club}-${ev.kind}-${i}`} className={`history-item history-${ev.kind}`}>
                   <span className="history-date">{formatDate(ev.date)}</span>
+                  {!ev.exp ? (
+                    <div>
+                      <p>
+                        <span className="history-kind">{label[ev.kind]}</span> <strong>{ev.title}</strong>
+                        <span className="muted"> · </span>
+                        <button className="link-btn" onClick={() => onPositions(ev.club)}>
+                          {ev.club}
+                        </button>
+                      </p>
+                    </div>
+                  ) : (
                   <div>
                     <p>
                       <span className="history-kind">{label[ev.kind]}</span>{' '}
@@ -358,6 +589,7 @@ function History({ list, onEdit }: { list: Experience[]; onEdit: (e: Experience)
                       </p>
                     )}
                   </div>
+                  )}
                 </li>
               ))}
             </ol>
@@ -369,7 +601,8 @@ function History({ list, onEdit }: { list: Experience[]; onEdit: (e: Experience)
 }
 
 export default function Experiences() {
-  const { experiences } = useStore();
+  const { experiences, clubPositions = {} } = useStore();
+  const [positionsFor, setPositionsFor] = useState<string | null>(null);
   const [filter, setFilter] = useState<Category | 'all'>('all');
   const [view, setView] = useState<'list' | 'history'>('list');
   const [editing, setEditing] = useState<Experience | null>(null);
@@ -473,7 +706,7 @@ export default function Experiences() {
           </button>
         </Empty>
       ) : view === 'history' ? (
-        <History list={shown} onEdit={setEditing} />
+        <History list={shown} positions={clubPositions} onEdit={setEditing} onPositions={setPositionsFor} />
       ) : (
         <div className="exp-list">
           {units.map((u) =>
@@ -489,12 +722,16 @@ export default function Experiences() {
                       {formatMonth(u.members.reduce((m, e) => (e.startDate < m ? e.startDate : m), u.members[0].startDate))} –{' '}
                       {u.members.some((e) => e.ongoing) ? 'present' : formatMonth(u.members.reduce((m, e) => ((e.endDate ?? '') > m ? e.endDate! : m), ''))}
                     </p>
+                    <PositionSummary list={clubPositions[clubKey(u.name)] ?? []} />
                   </div>
                   <div className="exp-group-side">
                     <div className="exp-hours">
                       <strong>{Math.round(u.members.reduce((sum, e) => sum + experienceHours(e), 0)).toLocaleString('en-US')}</strong>
                       <span className="muted small">hrs total</span>
                     </div>
+                    <button className="btn btn-small btn-ghost" onClick={() => setPositionsFor(u.name!)}>
+                      <BadgeCheck size={14} aria-hidden /> {clubPositions[clubKey(u.name)]?.length ? 'Positions' : 'Add position'}
+                    </button>
                     <button className="btn btn-small btn-ghost" onClick={() => setEditing(blank(u.name))}>
                       <Plus size={14} aria-hidden /> Add to group
                     </button>
@@ -518,6 +755,11 @@ export default function Experiences() {
             onClose={() => setEditing(null)}
             onDelete={experiences.some((x) => x.id === editing.id) ? () => remove(editing) : undefined}
           />
+        </Modal>
+      )}
+      {positionsFor && (
+        <Modal title={`Positions · ${positionsFor}`} onClose={() => setPositionsFor(null)}>
+          <Positions club={positionsFor} onClose={() => setPositionsFor(null)} />
         </Modal>
       )}
       {logging && (

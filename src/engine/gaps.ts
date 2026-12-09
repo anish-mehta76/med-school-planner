@@ -1,5 +1,6 @@
 import type { AppState, Area, Benchmark, Experience, Gap, Severity } from '../types';
 import { AMCAS_MAX_ENTRIES, AREA_CATEGORIES, PRIMARY_CARE } from '../data/benchmarks';
+import { leadershipClubs } from './positions';
 
 const DAY = 86_400_000;
 const WEEK = 7 * DAY;
@@ -87,7 +88,8 @@ export function scoreAreas(state: AppState, now = new Date()): AreaStatus[] {
       return { area: b.area, benchmark: b, current: done, projected: pending, severity: rate(done, pending, b) };
     }
     if (b.area === 'leadership') {
-      const n = state.experiences.filter((e) => e.category === 'leadership').length;
+      // Leadership entries, plus clubs where you hold or held an officer-type position.
+      const n = state.experiences.filter((e) => e.category === 'leadership').length + leadershipClubs(state.clubPositions);
       return { area: b.area, benchmark: b, current: n, projected: n, severity: rate(n, n, b) };
     }
     const value = b.area === 'gpa' ? state.academics.gpa : state.academics.mcat;
