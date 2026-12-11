@@ -1,10 +1,8 @@
 name: Refresh opportunities
 
 # Rechecks the award, scholarship and internship lists twice a week (scripts/refresh-opportunities.ts):
-# flags programs whose pages are gone or show new dates, lists NSF REU sites from NSF's public
-# API, and, if the ANTHROPIC_API_KEY repository secret is set (Settings → Secrets and variables
-# → Actions), searches the web once a week for new scholarships, grants and research programs.
-# Without the secret, the first two steps still run. Results go in src/data/opportunityRefresh.json.
+# flags programs whose pages are gone or show new dates and lists NSF REU sites from NSF's public
+# API. No paid keys are used. Results go in src/data/opportunityRefresh.json.
 on:
   schedule:
     - cron: '41 10 * * 2,5' # Tuesdays and Fridays, 10:41 UTC
@@ -30,9 +28,7 @@ jobs:
       - run: npm ci
       - name: Refresh program lists
         run: npm run refresh-opportunities
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      # The run report (what to recheck, new finds to review) stays out of the repo; download it here.
+      # The run report (what to recheck) stays out of the repo; download it here.
       - uses: actions/upload-artifact@v4
         if: always()
         with:

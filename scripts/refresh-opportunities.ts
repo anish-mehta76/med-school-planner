@@ -1,18 +1,15 @@
 /**
  * Refreshes the program lists behind the Awards and Internships pages.
  *
- *   npm run refresh-opportunities            # all three steps below
- *   npm run refresh-opportunities -- --no-leads
+ *   npm run refresh-opportunities
  *
  * 1. Rechecks every hand-checked award, scholarship and internship: fetches its source
  *    pages and notes pages that are gone, newly posted dates, and a next cycle going up.
  *    It never edits the hand-checked facts; the app shows a "recheck" note instead.
  * 2. Lists NSF REU sites relevant to pre-health students from NSF's public Award Search
  *    API (no key needed), each with the site's own page from NSF's abstract.
- * 3. With ANTHROPIC_API_KEY set, searches the web for scholarships, research grants,
- *    fellowships and summer research programs not on the lists yet (once a week, or
- *    LEADS_EVERY_DAYS). Each find is kept only if its own page names it, and its deadline
- *    only if that date is on the page. The app labels these "Found automatically".
+ *
+ * Both steps use free public pages and APIs; nothing here needs a paid key.
  *
  * Output: src/data/opportunityRefresh.json (public data, safe to commit), plus a run report
  * in reports/ (kept out of git). The twice-weekly GitHub Action
@@ -21,19 +18,15 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import Anthropic from '@anthropic-ai/sdk';
 import { AWARD_CATALOG } from '../src/data/awardCatalog';
 import { INTERNSHIP_CATALOG } from '../src/data/internshipCatalog';
-import { INTERESTS, norm, type CatalogEntry } from '../src/data/catalog';
+import { type CatalogEntry } from '../src/data/catalog';
 import {
-  checkLead,
-  daysBetween,
   EMPTY_REFRESH,
   findDates,
   htmlToText,
   reuFromNsf,
   updateWatch,
-  type Lead,
   type NsfAward,
   type RefreshFile,
   type ReuSite,
@@ -45,7 +38,6 @@ const OUT = join(root, 'src/data/opportunityRefresh.json');
 const GAP_MS = 500;
 const UA = 'Mozilla/5.0 (compatible; MedSchoolPlanner-OpportunityRefresh/1.0)';
 const today = new Date().toISOString().slice(0, 10);
-const noLeads = process.argv.includes('--no-leads');
 
 try {
   process.loadEnvFile(join(root, '.env'));
@@ -111,133 +103,10 @@ console.log('Listing NSF REU sites…');
 const freshReu = await nsfReuSites();
 const reuSites = freshReu ?? prev.reuSites;
 
-// ── 3. New scholarships, grants and programs (Claude + web search) ────────
-
-const LEAD_SCHEMA = {
-  type: 'object',
-  additionalProperties: false,
-  required: ['leads'],
-  properties: {
-    leads: {
-      type: 'array',
-      items: {
-        type: 'object',
-        additionalProperties: false,
-        required: ['name', 'host', 'kind', 'url', 'description', 'deadline', 'amount', 'amountNote', 'eligibility', 'interests', 'classYears', 'citizenship', 'location'],
-        properties: {
-          name: { type: 'string' },
-          host: { type: 'string', description: 'Who runs or funds it' },
-          kind: { type: 'string', enum: ['scholarship', 'research-grant', 'fellowship', 'summer-research'] },
-          url: { type: 'string', description: "The program's own official page (not an aggregator)" },
-          description: { type: 'string', description: 'One or two plain sentences, only what the official page says' },
-          deadline: { anyOf: [{ type: 'string', format: 'date' }, { type: 'null' }], description: 'Next application deadline as YYYY-MM-DD, only if the official page states it; else null' },
-          amount: { anyOf: [{ type: 'integer' }, { type: 'null' }], description: 'Dollar amount per year or award, if stated' },
-          amountNote: { anyOf: [{ type: 'string' }, { type: 'null' }] },
-          eligibility: { anyOf: [{ type: 'string' }, { type: 'null' }] },
-          interests: { type: 'array', items: { type: 'string', enum: INTERESTS } },
-          classYears: { type: 'array', items: { type: 'string', enum: ['first-year', 'sophomore', 'junior', 'senior', 'graduating'] } },
-          citizenship: { anyOf: [{ type: 'string', enum: ['any', 'us-pr', 'us-only'] }, { type: 'null' }] },
-          location: { anyOf: [{ type: 'string' }, { type: 'null' }], description: 'City and state for in-person summer programs' },
-        },
-      },
-    },
-  },
-} as const;
-
-const AGGREGATORS = ['fastweb.com', 'scholarships.com', 'niche.com', 'bold.org', 'scholarshipowl.com', 'unigo.com', 'chegg.com', 'cappex.com', 'collegexpress.com', 'goingmerry.com', 'reddit.com'];
-
-type RawLead = Omit<Lead, 'id' | 'foundOn' | 'deadline' | 'amount' | 'amountNote' | 'eligibility' | 'citizenship' | 'location'> & {
-  deadline: string | null;
-  amount: number | null;
-  amountNote: string | null;
-  eligibility: string | null;
-  citizenship: Lead['citizenship'] | null;
-  location: string | null;
-};
-
-async function searchLeads(known: string[]): Promise<RawLead[]> {
-  const client = new Anthropic();
-  const messages: Anthropic.Beta.BetaMessageParam[] = [
-    {
-      role: 'user',
-      content: `Find up to 15 current opportunities for US undergraduates headed toward medicine, biomedical research or public health that are NOT in the list below. Cover a mix of:
-- national scholarships (merit, need-based, STEM, pre-health, first-generation, and scholarships for students from underrepresented groups),
-- research grants and fellowships an undergraduate applies for directly,
-- paid summer research programs (medical schools, cancer centers, NIH and other federal labs, public health schools).
-
-Rules:
-- Use only each program's own official page as the url, never a scholarship aggregator or news article. Open the page to confirm it is current.
-- Report only facts the official page states. If the page doesn't give the next deadline as a full date, set deadline to null. Don't estimate.
-- Skip programs whose next cycle already closed with no new dates posted, and anything limited to one college's own students.
-- Today is ${today}.
-
-Already listed (skip these): ${known.join('; ')}`,
-    },
-  ];
-  for (let turn = 0; turn < 6; turn++) {
-    const res = await client.beta.messages.create({
-      model: 'claude-opus-5-5',
-      max_tokens: 16000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      output_config: { effort: 'high', format: { type: 'json_schema', schema: LEAD_SCHEMA } },
-      tools: [{ type: 'web_search_20260318', name: 'web_search', max_uses: 25, blocked_domains: AGGREGATORS }],
-      messages,
-    });
-    if (res.stop_reason === 'pause_turn') {
-      messages.push({ role: 'assistant', content: res.content });
-      continue;
-    }
-    if (res.stop_reason === 'refusal') throw new Error('the search was declined');
-    const text = res.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('');
-    return (JSON.parse(text) as { leads: RawLead[] }).leads;
-  }
-  throw new Error('the search did not finish');
-}
-
-let leads = prev.leads.filter((l) => !l.deadline || l.deadline >= today);
-let leadsCheckedOn = prev.leadsCheckedOn;
-let leadNote = 'Skipped (--no-leads).';
-const every = Number(process.env.LEADS_EVERY_DAYS ?? 7);
-if (!noLeads && !process.env.ANTHROPIC_API_KEY) leadNote = 'Skipped: set ANTHROPIC_API_KEY to search for new scholarships, grants and programs.';
-else if (!noLeads && leadsCheckedOn && daysBetween(leadsCheckedOn, today) < every) leadNote = `Skipped: last search was ${leadsCheckedOn} (runs every ${every} days).`;
-else if (!noLeads) {
-  const known = [...entries.map((e) => e.name), ...leads.map((l) => l.name)];
-  console.log('Searching for new scholarships, grants and programs…');
-  try {
-    const raw = await searchLeads(known);
-    let kept = 0;
-    for (const r of raw) {
-      const id = `found-${norm(r.name).replace(/ /g, '-').slice(0, 60)}`;
-      if (known.some((k) => norm(k) === norm(r.name)) || leads.some((l) => l.id === id)) continue;
-      if (AGGREGATORS.some((d) => new URL(r.url).hostname.endsWith(d))) continue;
-      const { status, text } = await getPage(r.url);
-      if (!text || status === null || status >= 400) continue;
-      const lead: Lead = {
-        ...r,
-        id,
-        foundOn: today,
-        deadline: r.deadline ?? undefined,
-        amount: r.amount ?? undefined,
-        amountNote: r.amountNote ?? undefined,
-        eligibility: r.eligibility ?? undefined,
-        citizenship: r.citizenship ?? undefined,
-        location: r.location ?? undefined,
-        interests: r.interests.filter((i) => INTERESTS.includes(i)),
-      };
-      const checked = checkLead(lead, text);
-      if (checked) {
-        leads.push(checked);
-        kept++;
-      }
-    }
-    leadsCheckedOn = today;
-    leadNote = `Found ${raw.length}; kept ${kept} whose own page names them.`;
-  } catch (err) {
-    leadNote = `Search failed: ${err instanceof Anthropic.APIError ? `API error ${err.status}` : (err as Error).message}. Kept the earlier finds.`;
-  }
-}
-leads = leads.sort((a, b) => a.name.localeCompare(b.name));
+// Earlier versions could add web-search finds here (a paid API step, now removed). Keep any
+// already in the file until their deadline passes.
+const leads = prev.leads.filter((l) => !l.deadline || l.deadline >= today);
+const leadsCheckedOn = prev.leadsCheckedOn;
 
 // ── Write ─────────────────────────────────────────────────────────────────
 
@@ -252,7 +121,6 @@ const report = [
   '',
   `Rechecked ${entries.length} programs (${pages.size} pages). ${unreachable.length} pages couldn't be read.`,
   `NSF REU sites: ${freshReu ? `${reuSites.length} relevant active sites.` : `NSF unavailable; kept ${reuSites.length} from ${prev.reuCheckedOn ?? 'never'}.`}`,
-  `New finds: ${leadNote} ${leads.length} in the list now.`,
   '',
   '## Programs to recheck',
   ...(flagged.length
@@ -264,8 +132,7 @@ const report = [
   '',
   '## Needs your decision',
   ...(flagged.length ? ['- Update the hand-checked entries above in src/data/awardCatalog.ts or internshipCatalog.ts after rechecking their pages.'] : []),
-  ...(leads.filter((l) => l.foundOn === today).map((l) => `- New find to review: ${l.name} (${l.url}). Move it into the hand-checked list if it holds up.`)),
-  ...(!flagged.length && !leads.some((l) => l.foundOn === today) ? ['- Nothing this run.'] : []),
+  ...(!flagged.length ? ['- Nothing this run.'] : []),
   '',
 ].join('\n');
 mkdirSync(join(root, 'reports'), { recursive: true });
