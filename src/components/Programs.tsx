@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, CircleHelp, ExternalLink, Sparkles, X } from 'lucide-react';
+import { Check, CircleHelp, ExternalLink, RefreshCw, Sparkles, X } from 'lucide-react';
 import type { FitPrefs } from '../types';
 import { localDate, setState, useStore } from '../store/useStore';
 import { INTEREST_LABEL, INTERESTS, REGION_LABEL, REGIONS, searchEntries, type CatalogEntry } from '../data/catalog';
@@ -7,6 +7,31 @@ import { assessFit, EMPTY_PREFS, VERDICT_LABEL, type Fit, type Me, type Verdict 
 import { CLASS_YEAR_ONE, classYearOf, money } from '../engine/awards';
 import { formatDate, formatDateShort } from '../lib/format';
 import { dueLabel } from '../engine/internships';
+import { watchNote } from '../engine/refresh';
+import { REFRESHED_AT, watchFor } from '../data/refreshData';
+
+/** What the twice-weekly recheck of a hand-checked program's pages turned up, if anything. */
+export const recheckNote = (id: string | undefined, now: string) => (id ? watchNote(watchFor(id), now, formatDate) : undefined);
+
+/** A note under a tracked card whose program pages changed since it was filled in. */
+export function RecheckNote({ id }: { id?: string }) {
+  const note = recheckNote(id, localDate());
+  if (!note) return null;
+  return (
+    <p className="recheck-note small">
+      <RefreshCw size={14} aria-hidden /> {note}
+    </p>
+  );
+}
+
+function SourceTags({ c, now }: { c: CatalogEntry; now: string }) {
+  return (
+    <>
+      {c.found && <span className="tag tag-found">Found automatically</span>}
+      {recheckNote(c.id, now) && <span className="tag tag-recheck">Recheck dates</span>}
+    </>
+  );
+}
 
 /** You, as far as eligibility checks are concerned. */
 export function useMe(): Me {
@@ -73,6 +98,7 @@ export function ProgramLookup<T extends CatalogEntry>({
           <span className="muted small">{summary(c, now)}</span>
           <span className="aw-result-tags">
             <VerdictTag fit={fit} />
+            <SourceTags c={c} now={now} />
           </span>
         </div>
         <button type="button" className={`btn btn-small ${tracked ? '' : 'btn-primary'}`} onClick={() => onPick(c)}>
@@ -90,7 +116,8 @@ export function ProgramLookup<T extends CatalogEntry>({
         <input type="search" value={q} autoFocus={autoFocus} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} />
       </label>
       <p className="hint">
-        Fills in dates, eligibility, pay, materials and letters from the program’s own pages. {all.length} programs so far.{' '}
+        Fills in dates, eligibility, pay, materials and letters from the program’s own pages. {all.length} programs so far
+        {REFRESHED_AT && `, rechecked ${formatDate(REFRESHED_AT)}`}.{' '}
         <button type="button" className="link-btn small" onClick={() => setBrowse(!browse)} aria-expanded={browse}>
           {browse ? 'Hide the list' : 'Browse all'}
         </button>
@@ -195,7 +222,12 @@ const RANK: Record<Verdict, number> = { fits: 0, check: 1, closed: 2, no: 3 };
 
 /** Qualify first, then worth checking; within each, best interest match, then soonest deadline. */
 function byFit<T extends CatalogEntry>(a: { c: T; fit: Fit }, b: { c: T; fit: Fit }): number {
-  return RANK[a.fit.verdict] - RANK[b.fit.verdict] || b.fit.score - a.fit.score || (a.c.deadline ?? '9999').localeCompare(b.c.deadline ?? '9999');
+  return (
+    RANK[a.fit.verdict] - RANK[b.fit.verdict] ||
+    b.fit.score - a.fit.score ||
+    Number(!!a.c.found) - Number(!!b.c.found) ||
+    (a.c.deadline ?? '9999').localeCompare(b.c.deadline ?? '9999')
+  );
 }
 
 /** The programs you can apply to that you aren't tracking yet, best first. Same order as the Suggested tab. */
@@ -266,9 +298,14 @@ export function SuggestedView<T extends CatalogEntry>({
   const now = localDate();
   const [show, setShow] = useState<Verdict | 'open'>('open');
   const [onlyInterests, setOnlyInterests] = useState(false);
+  const [source, setSource] = useState<'all' | 'hand' | 'found'>('all');
   const [open, setOpen] = useState<string | null>(null);
+  const foundCount = all.filter((c) => c.found).length;
 
-  const rated = useMemo(() => all.map((c) => ({ c, fit: assessFit(c, me, now) })), [all, me, now]);
+  const rated = useMemo(
+    () => all.filter((c) => source === 'all' || (source === 'found') === !!c.found).map((c) => ({ c, fit: assessFit(c, me, now) })),
+    [all, me, now, source],
+  );
   const count = (v: Verdict) => rated.filter((r) => r.fit.verdict === v).length;
   const list = rated
     .filter((r) => (show === 'open' ? r.fit.verdict === 'fits' || r.fit.verdict === 'check' : r.fit.verdict === show))
@@ -294,9 +331,25 @@ export function SuggestedView<T extends CatalogEntry>({
           </label>
         )}
       </div>
+      {foundCount > 0 && (
+        <div className="chips" role="group" aria-label="Source">
+          {(
+            [
+              ['all', 'All sources', all.length],
+              ['hand', 'Hand-checked', all.length - foundCount],
+              ['found', 'Found automatically', foundCount],
+            ] as const
+          ).map(([k, label, n]) => (
+            <button key={k} className={`chip ${source === k ? 'active' : ''}`} aria-pressed={source === k} onClick={() => setSource(k)}>
+              {label} <span className="muted">{n}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <p className="muted small">
         “You qualify” means nothing in the program’s published eligibility rules you out, not that you’re competitive. “Worth checking” means a rule isn’t stated or a profile field isn’t
-        set.
+        set. “Found automatically” programs come from NSF’s award records or a web search{REFRESHED_AT ? ` (last run ${formatDate(REFRESHED_AT)})` : ''} and haven’t been
+        checked by hand.
       </p>
 
       <div className="sg-list">
@@ -317,6 +370,7 @@ export function SuggestedView<T extends CatalogEntry>({
                 </div>
                 <div className="sg-side">
                   <VerdictTag fit={fit} />
+                  <SourceTags c={c} now={now} />
                   <button type="button" className={`btn btn-small ${tracked ? '' : 'btn-primary'}`} onClick={() => onPick(c)}>
                     {tracked ? 'Open' : 'Add & fill in'}
                   </button>
@@ -337,9 +391,14 @@ export function SuggestedView<T extends CatalogEntry>({
               {isOpen && (
                 <div className="sg-more">
                   <p>{c.description}</p>
+                  {recheckNote(c.id, now) && (
+                    <p className="recheck-note small">
+                      <RefreshCw size={14} aria-hidden /> {recheckNote(c.id, now)}
+                    </p>
+                  )}
                   {c.caution && <p className="muted small">To confirm: {c.caution}</p>}
                   <p className="muted small">
-                    Checked {formatDate(c.checkedOn)} ·{' '}
+                    {c.found ? 'Found' : 'Checked'} {formatDate(c.checkedOn)} ·{' '}
                     {c.sourceUrls.map((u, n) => (
                       <a key={u} href={u} target="_blank" rel="noreferrer" className="sg-src">
                         Source {n + 1} <ExternalLink size={12} aria-hidden />

@@ -11,7 +11,8 @@
     "import-trackers": "node scripts/import-trackers.ts",
     "verify-pubmed": "node scripts/verify-pubmed.ts",
     "sync-sis": "node scripts/sync-sis.ts",
-    "import-catalogue": "node scripts/import-catalogue.ts"
+    "import-catalogue": "node scripts/import-catalogue.ts",
+    "refresh-opportunities": "vite-node scripts/refresh-opportunities.ts"
   },
   "dependencies": {
     "lucide-react": "0.468.0",

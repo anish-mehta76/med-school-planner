@@ -55,6 +55,17 @@ export interface Experience {
   specialty?: string;
 }
 
+/** A position held in a club or program (the "Part of" name on experiences), e.g. General member, then Treasurer. */
+export interface ClubPosition {
+  id: string;
+  title: string;
+  startDate: string;
+  /** Unset while you still hold it. */
+  endDate?: string;
+  /** Counts toward leadership (officer, chair, founder). */
+  leadership: boolean;
+}
+
 export type OutputType = 'publication' | 'poster' | 'oral' | 'abstract';
 export type OutputStatus = 'in-prep' | 'submitted' | 'accepted' | 'published' | 'presented';
 
@@ -139,6 +150,8 @@ export interface AppState {
   awards: Award[];
   /** Everyone who writes letters for you, shared by internships and awards. */
   letterWriters: LetterWriter[];
+  /** Positions held in each club, keyed by the lowercased "Part of" name. */
+  clubPositions?: Record<string, ClubPosition[]>;
 }
 
 export type Severity = 'critical' | 'gap' | 'on-track' | 'strong';

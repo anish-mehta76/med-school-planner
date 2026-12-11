@@ -1,0 +1,3495 @@
+{
+ "refreshedAt": "2026-12-11",
+ "watch": {
+  "jhu-pura": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://hour.jhu.edu/opportunities/pura/",
+     "status": 200,
+     "upcoming": []
+    },
+    {
+     "url": "https://hour.jhu.edu/opportunities/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-summer-pura": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://hour.jhu.edu/opportunities/summerpura/",
+     "status": 200,
+     "upcoming": [
+      "2027-02-01"
+     ]
+    }
+   ]
+  },
+  "jhu-bdp-summer": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://hour.jhu.edu/opportunities/bdpsp/",
+     "status": 200,
+     "upcoming": [
+      "2027-02-01"
+     ]
+    }
+   ]
+  },
+  "jhu-hu-summer": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://hour.jhu.edu/opportunities/husummer/",
+     "status": 200,
+     "upcoming": [
+      "2027-02-01"
+     ]
+    }
+   ]
+  },
+  "jhu-catalyst": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://hour.jhu.edu/opportunities/catalyst/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-ursca": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/",
+     "status": 200,
+     "upcoming": []
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-uurf": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/uurf/",
+     "status": 200,
+     "upcoming": []
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-posner": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/ethan-m-posner-fellowship/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-31"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-coleman-perez": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/coleman-perez-research-grant/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-31"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-albstein": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/albstein-research-scholarship/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-31"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-camp-farber": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/john-camp-and-mindy-farber-74-endowed-award/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-31"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-shiu-liu": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/jeffrey-ma-shiu-and-emily-liu-endowed-aspire-award/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-31"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-goodman": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/louis-e-goodman-award/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-31"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-bander": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/bander-family-fund-award/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-31"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-phares": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/the-phares-family-grant-for-international-engagement/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-31"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-saraf": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/dr-saraf-memorial-award/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-31"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-tyler": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/tyler-center-fellowship/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-31"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-meg-walsh": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/meg-walsh-award/",
+     "status": 200,
+     "upcoming": []
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-aspire": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/aspire-grant/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-04",
+      "2027-03-14"
+     ]
+    },
+    {
+     "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/application-process/",
+     "status": 200,
+     "upcoming": [
+      "2026-12-13",
+      "2027-01-31",
+      "2027-03-14"
+     ]
+    }
+   ]
+  },
+  "jhu-ksas-travel": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://krieger.jhu.edu/ursca/projects/ksas-undergraduate-conference-travel-grant/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "goldwater": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://goldwaterscholarship.gov/students/overview/",
+     "status": 200,
+     "upcoming": []
+    },
+    {
+     "url": "https://goldwaterscholarship.gov/students/nomination/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "truman": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.truman.gov/apply/applying/eligibility",
+     "status": 200,
+     "upcoming": []
+    },
+    {
+     "url": "https://www.truman.gov/apply/applying/important-dates",
+     "status": 200,
+     "upcoming": [
+      "2027-02-02",
+      "2027-02-08",
+      "2027-02-15",
+      "2027-02-18",
+      "2027-02-19",
+      "2027-03-01",
+      "2027-04-15",
+      "2027-04-23",
+      "2027-05-25",
+      "2027-05-30"
+     ]
+    },
+    {
+     "url": "https://solo.stanford.edu/programs/truman-scholarship",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "udall": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.udall.gov/OurPrograms/Scholarship/Scholarship",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "gilman": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.gilmanscholarship.org/applicants/eligibility/",
+     "status": 200,
+     "upcoming": []
+    },
+    {
+     "url": "https://gilmanscholarship.org/program/selection-criteria",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "nih-sip": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.training.nih.gov/research-training/pb/sip/",
+     "status": 403,
+     "upcoming": []
+    },
+    {
+     "url": "https://dceg.cancer.gov/fellowship-training/become-a-summer-intern",
+     "status": 200,
+     "upcoming": [
+      "2027-01-26",
+      "2027-02-02"
+     ]
+    }
+   ]
+  },
+  "nci-dceg": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://dceg.cancer.gov/fellowship-training/become-a-summer-intern",
+     "status": 200,
+     "upcoming": [
+      "2027-01-26",
+      "2027-02-02"
+     ]
+    },
+    {
+     "url": "https://www.training.nih.gov/research-training/pb/sip/",
+     "status": 403,
+     "upcoming": []
+    }
+   ]
+  },
+  "nci-cri": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.cancer.gov/grants-training/training/at-nci/cancer-research-interns-program",
+     "status": 200,
+     "upcoming": [
+      "2027-01-22"
+     ]
+    },
+    {
+     "url": "https://trainatnci.cancer.gov/programs/cri-sp/",
+     "status": 200,
+     "upcoming": [
+      "2027-01-22",
+      "2027-01-29",
+      "2027-02-24",
+      "2027-03-17",
+      "2027-03-31"
+     ]
+    },
+    {
+     "url": "https://trainatnci.cancer.gov/programs/cri-sp/guidelines",
+     "status": 200,
+     "upcoming": [
+      "2027-01-22",
+      "2027-01-29"
+     ]
+    },
+    {
+     "url": "https://trainatnci.cancer.gov/programs/cri-sp/eligibility/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "jhu-som-sip": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.hopkinsmedicine.org/som/pathway/sip",
+     "status": 200,
+     "upcoming": [
+      "2027-02-01"
+     ]
+    }
+   ]
+  },
+  "msk-qsure": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.mskcc.org/departments/epidemiology-biostatistics/educational-opportunities/quantitative-sciences-summer-undergraduate-research-experience-qsure",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "tri-gateways": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://teach.weill.cornell.edu/mdphd/undergraduate-summer-program",
+     "status": 200,
+     "upcoming": [
+      "2027-02-03",
+      "2027-06-07"
+     ]
+    }
+   ],
+   "nextCycle": true
+  },
+  "sinai-bigdata": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://labs.icahn.mssm.edu/maayanlab/summer-research-program/",
+     "status": 200,
+     "upcoming": [
+      "2027-02-01",
+      "2027-08-13"
+     ]
+    }
+   ]
+  },
+  "wcm-access": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://gradschool.weill.cornell.edu/access-and-belonging/capacity-building-programs/access",
+     "status": 200,
+     "upcoming": [
+      "2027-07-30"
+     ]
+    }
+   ],
+   "nextCycle": true
+  },
+  "cshl-urp": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.cshl.edu/education/undergraduate-research-program/",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "columbia-yes": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.cancer.columbia.edu/education/educational-opportunities/high-school-and-undergraduate-programs/yes-heights-program",
+     "status": 200,
+     "upcoming": [
+      "2027-01-08",
+      "2027-07-30",
+      "2027-08-27"
+     ]
+    }
+   ],
+   "nextCycle": true
+  },
+  "columbia-iicd": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://cancerdynamics.columbia.edu/summer-research-internship",
+     "status": 403,
+     "upcoming": []
+    }
+   ]
+  },
+  "msk-mechanistic": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.mskcc.org/education-training/summer-scientific-undergraduate-programs/mechanistic-biology-summer-program",
+     "status": 200,
+     "upcoming": [
+      "2027-02-01",
+      "2027-03-15",
+      "2027-06-01",
+      "2027-08-06"
+     ]
+    }
+   ]
+  },
+  "nyu-surp": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+     "status": 200,
+     "upcoming": [
+      "2027-02-02",
+      "2027-06-01",
+      "2027-07-30"
+     ]
+    }
+   ]
+  },
+  "einstein-surp": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://einsteinmed.edu/education/phd/the-summer-undergrad-research-program/how-to-apply.aspx",
+     "status": 200,
+     "upcoming": [
+      "2027-02-01",
+      "2027-05-27",
+      "2027-07-22"
+     ]
+    }
+   ]
+  },
+  "sinai-surp4us": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://icahn.mssm.edu/education/non-degree/surp4us",
+     "status": 200,
+     "upcoming": [
+      "2027-01-15"
+     ]
+    }
+   ]
+  },
+  "rockefeller-surf": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.rockefeller.edu/education-and-training/surf/",
+     "status": 200,
+     "upcoming": [
+      "2027-02-01",
+      "2027-08-13"
+     ]
+    }
+   ],
+   "nextCycle": true
+  },
+  "wcm-biostat": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://phs.weill.cornell.edu/research-collaboration/divisions-institutes/biostatistics/biostatistics-summer-internship",
+     "status": 200,
+     "upcoming": [
+      "2027-02-19"
+     ]
+    }
+   ]
+  },
+  "msk-immigrant-health": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.mskcc.org/departments/psychiatry-behavioral-sciences/immigrant-health/about",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "amgen-scholars": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://amgenscholars.com/us-program/",
+     "status": 200,
+     "upcoming": [
+      "2027-02-01",
+      "2027-07-25",
+      "2027-07-30",
+      "2027-08-06",
+      "2027-08-07",
+      "2027-08-13",
+      "2027-08-14",
+      "2027-08-20",
+      "2027-08-27"
+     ]
+    },
+    {
+     "url": "https://amgenscholars.com/",
+     "status": 200,
+     "upcoming": [
+      "2027-02-01"
+     ]
+    }
+   ]
+  },
+  "fred-hutch-surp": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.fredhutch.org/en/education-training/teachers-students/high-school-undergraduate-students/summer-undergraduate-research-program.html",
+     "status": 200,
+     "upcoming": [
+      "2027-01-08",
+      "2027-01-15"
+     ]
+    },
+    {
+     "url": "https://www.fredhutch.org/en/education-training/undergraduate-students/summer-undergraduate-research-program/faqs.html",
+     "status": 200,
+     "upcoming": [
+      "2027-06-20"
+     ]
+    },
+    {
+     "url": "https://www.fredhutch.org/content/dam/www/about-us/internships/surp/2027%20SURP%20Flyer.pdf",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  },
+  "mda-spcr": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/summer-program-in-cancer-research.html",
+     "status": 200,
+     "upcoming": [
+      "2027-01-13",
+      "2027-06-07",
+      "2027-08-13"
+     ]
+    },
+    {
+     "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/how-to-apply.html",
+     "status": 200,
+     "upcoming": [
+      "2027-01-13",
+      "2027-06-07"
+     ]
+    }
+   ]
+  },
+  "mda-cprit-cure": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.mdanderson.org/education-training/degrees-programs/summer-research-programs/cprit-cure.html",
+     "status": 200,
+     "upcoming": []
+    },
+    {
+     "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/how-to-apply.html",
+     "status": 200,
+     "upcoming": [
+      "2027-01-13",
+      "2027-06-07"
+     ]
+    }
+   ]
+  },
+  "case-cansur": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://case.edu/cancer/training-education/cansur",
+     "status": 200,
+     "upcoming": [
+      "2027-01-15"
+     ]
+    },
+    {
+     "url": "https://case.edu/cancer/training-education/cansur/application-instructions",
+     "status": 200,
+     "upcoming": [
+      "2027-01-15"
+     ]
+    }
+   ]
+  },
+  "roswell-sure-can": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.roswellpark.org/education/high-school-undergrad/college-summer-research-program",
+     "status": null,
+     "upcoming": []
+    }
+   ]
+  },
+  "hcc-cure-rai": {
+   "checkedOn": "2026-12-11",
+   "sources": [
+    {
+     "url": "https://www.hcc.harvard.edu/training/high-school-college-postbacc/cure-rai-program",
+     "status": 200,
+     "upcoming": []
+    },
+    {
+     "url": "https://www.hcc.harvard.edu/training/high-school-college-postbacc/faqs",
+     "status": 200,
+     "upcoming": []
+    }
+   ]
+  }
+ },
+ "reuCheckedOn": "2026-12-11",
+ "reuSites": [
+  {
+   "id": "nsf-reu-2548175",
+   "title": "Summer Undergraduate Research Experiences in Integrative Biology and Ecology",
+   "host": "University of Alabama Tuscaloosa",
+   "city": "Tuscaloosa",
+   "state": "AL",
+   "pi": "Matthew Jenny",
+   "url": "https://bsc.ua.edu/undergraduate/reu-program/",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548175",
+   "summers": "2026-2028",
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-03-31"
+  },
+  {
+   "id": "nsf-reu-2349177",
+   "title": "Sustainable Chemistry for Integrative Synthesis and Measurements (SCISM)",
+   "host": "University of Arkansas",
+   "city": "Fayetteville",
+   "state": "AR",
+   "pi": "Jingyi Chen",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349177",
+   "summers": "2024-2027",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-03-31"
+  },
+  {
+   "id": "nsf-reu-2243953",
+   "title": "Training in Emerging Biomedical Optics and Imaging Approaches",
+   "host": "University of Arkansas",
+   "city": "Fayetteville",
+   "state": "AR",
+   "pi": "Timothy Muldoon",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2243953",
+   "etap": false,
+   "interests": [
+    "clinical",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2244230",
+   "title": "Connecting Research to Practice in Crime Analytics",
+   "host": "University of Arkansas",
+   "city": "Fayetteville",
+   "state": "AR",
+   "pi": "Jeffrey Gruenewald",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244230",
+   "etap": false,
+   "interests": [
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2243994",
+   "title": "The Summer Systematics Institute: training the next generation of scientists for the field, the lab, and sharing their science with the world",
+   "host": "California Academy of Sciences",
+   "city": "San Francisco",
+   "state": "CA",
+   "pi": "Shannon Bennett",
+   "url": "https://www.calacademy.org/summer-systematics-institute",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2243994",
+   "summers": "2022–2024",
+   "students": 10,
+   "etap": true,
+   "interests": [],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2548006",
+   "title": "Biological Adaptations to Stress - Molecular, Cellular, Ecological",
+   "host": "Pepperdine University",
+   "city": "Malibu",
+   "state": "CA",
+   "pi": "Courtney Davis",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548006",
+   "summers": "2026-2028",
+   "students": 8,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-03-31"
+  },
+  {
+   "id": "nsf-reu-2447895",
+   "title": "Life in the Universe - Astronomy, Astrobiology, and Planetary Science at the SETI Institute",
+   "host": "SETI Institute",
+   "city": "Mountain View",
+   "state": "CA",
+   "pi": "Matthew Tiscareno",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447895",
+   "etap": false,
+   "interests": [
+    "computational",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-2548272",
+   "title": "Scripps Structure and Function Summer Institute (SFSI)",
+   "host": "The Scripps Research Institute",
+   "city": "La Jolla",
+   "state": "CA",
+   "pi": "Keary Engle",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548272",
+   "summers": "2026-2028",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "global",
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-04-30"
+  },
+  {
+   "id": "nsf-reu-2349757",
+   "title": "Interdisciplinary Biological Engineering and Science Training (I-BEST)",
+   "host": "University of California - Merced",
+   "city": "Merced",
+   "state": "CA",
+   "pi": "Ajay Gopinathan",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349757",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2447415",
+   "title": "Chemistry Summer Undergraduate Research Fellowship (Chem-SURF) Program at UCI",
+   "host": "University of California-Irvine",
+   "city": "Irvine",
+   "state": "CA",
+   "pi": "Stephen Mang",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447415",
+   "summers": "2025-2027",
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-07-31"
+  },
+  {
+   "id": "nsf-reu-2349460",
+   "title": "UC Irvine Summer Institute in Neuroscience",
+   "host": "University of California-Irvine",
+   "city": "Irvine",
+   "state": "CA",
+   "pi": "Manuella Yassa",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349460",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "neuroscience"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-02-29"
+  },
+  {
+   "id": "nsf-reu-2447384",
+   "title": "Next generation plant biology and plant-microbe interactions",
+   "host": "University of California-Riverside",
+   "city": "Riverside",
+   "state": "CA",
+   "pi": "Dawn Nagel",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447384",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-04-30"
+  },
+  {
+   "id": "nsf-reu-2444765",
+   "title": "Program in Molecular Biosciences",
+   "host": "Colorado State University",
+   "city": "Fort Collins",
+   "state": "CO",
+   "pi": "Aaron Sholders",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2444765",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2348507",
+   "title": "Life in the Mountains: Field Research in Gothic, Colorado",
+   "host": "Rocky Mountain Biological Laboratory",
+   "city": "Crested Butte",
+   "state": "CO",
+   "pi": "Rosemary Smith",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348507",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-03-31"
+  },
+  {
+   "id": "nsf-reu-2244546",
+   "title": "Engineering Materials for a Healthy World",
+   "host": "University of Colorado at Boulder",
+   "city": "Boulder",
+   "state": "CO",
+   "pi": "Stephanie Bryant",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244546",
+   "etap": false,
+   "interests": [
+    "policy",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-2446939",
+   "title": "Research Training in Systems and Quantitative Biology",
+   "host": "Yale University",
+   "city": "New Haven",
+   "state": "CT",
+   "pi": "Corey O'Hern",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2446939",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "nyc",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2349102",
+   "title": "Computational Insights into Infectious Disease Evolution, Ecology and Epidemiology",
+   "host": "Yale University",
+   "city": "New Haven",
+   "state": "CT",
+   "pi": "Brandon Ogbunugafor",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349102",
+   "summers": "2024-2026",
+   "students": 6,
+   "etap": true,
+   "interests": [
+    "public-health",
+    "computational"
+   ],
+   "region": "nyc",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2349454",
+   "title": "ASL-English Bilingual Cognitive and Educational Neuroscience Training and Research Experience (ASL-English Bilingual CENTRE)",
+   "host": "Gallaudet University",
+   "city": "Washington Dc",
+   "state": "DC",
+   "pi": "ilaria berteletti",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349454",
+   "etap": false,
+   "interests": [
+    "neuroscience"
+   ],
+   "region": "baltimore-dc",
+   "endsOn": "2028-04-30"
+  },
+  {
+   "id": "nsf-reu-2244195",
+   "title": "Inclusive and collaborative approach to cellular and molecular biology for undergraduate researchers at Delaware State University",
+   "host": "Delaware State University",
+   "city": "Dover",
+   "state": "DE",
+   "pi": "Hakeem Lawal",
+   "url": "https://www.nsfetap.gov/",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244195",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-01-31"
+  },
+  {
+   "id": "nsf-reu-2349464",
+   "title": "Artificial Intelligence-Driven Resilient Health and Biological Systems",
+   "host": "Florida International University",
+   "city": "Miami",
+   "state": "FL",
+   "pi": "Mohammad Rahman",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349464",
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2150301",
+   "title": "Sunshine Institute for the Interaction of Light with Matter",
+   "host": "Florida State University",
+   "city": "Tallahassee",
+   "state": "FL",
+   "pi": "Edwin Hilinski",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2150301",
+   "summers": "2022-2024",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2446983",
+   "title": "Engineering for Healthcare",
+   "host": "University of Florida",
+   "city": "Gainesville",
+   "state": "FL",
+   "pi": "Douglas Spearot",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2446983",
+   "etap": false,
+   "interests": [
+    "clinical",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-08-31"
+  },
+  {
+   "id": "nsf-reu-2348203",
+   "title": "SURFing the Interface between Chemistry and Biology",
+   "host": "University of Florida",
+   "city": "Jupiter",
+   "state": "FL",
+   "pi": "Courtney Miller",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348203",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab",
+    "clinical"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2545517",
+   "title": "Research experiences for undergraduates in coastal biology",
+   "host": "University of North Florida",
+   "city": "Jacksonville",
+   "state": "FL",
+   "pi": "Matthew Gilg",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2545517",
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-08-31"
+  },
+  {
+   "id": "nsf-reu-2244665",
+   "title": "Research experiences for undergraduates in coastal biology on Florida's first coast",
+   "host": "University of North Florida",
+   "city": "Jacksonville",
+   "state": "FL",
+   "pi": "Matthew Gilg",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244665",
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2349085",
+   "title": "Research Experience in Functional Materials for Undergraduates in Chemistry at the University of South Florida",
+   "host": "University of South Florida",
+   "city": "Tampa",
+   "state": "FL",
+   "pi": "Arjan van der Vaart",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349085",
+   "summers": "2024-2026",
+   "students": 8,
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-2349306",
+   "title": "Research Experiences for Undergraduates at Emory: Catalyzing Careers in Chemistry",
+   "host": "Emory University",
+   "city": "Atlanta",
+   "state": "GA",
+   "pi": "Antonio Brathwaite",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349306",
+   "summers": "2024-2026",
+   "students": 9,
+   "etap": false,
+   "interests": [
+    "lab",
+    "clinical"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-07-31"
+  },
+  {
+   "id": "nsf-reu-2244460",
+   "title": "Mind, Brain, Body and Behavior",
+   "host": "Emory University",
+   "city": "Atlanta",
+   "state": "GA",
+   "pi": "Rohan Palmer",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244460",
+   "etap": false,
+   "interests": [
+    "neuroscience",
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-07-31"
+  },
+  {
+   "id": "nsf-reu-2447695",
+   "title": "Human Neuroscience Techniques and Training",
+   "host": "Georgia Tech Research Corporation",
+   "city": "Atlanta",
+   "state": "GA",
+   "pi": "Eric Schumacher",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447695",
+   "etap": false,
+   "interests": [
+    "computational",
+    "clinical",
+    "neuroscience",
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-08-31"
+  },
+  {
+   "id": "nsf-reu-2548093",
+   "title": "Interdisciplinary Research Experiences in Nanotechnology and Biomedicine",
+   "host": "University of Georgia Research Foundation Inc",
+   "city": "Athens",
+   "state": "GA",
+   "pi": "Leidong Mao",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548093",
+   "etap": false,
+   "interests": [
+    "clinical",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-11-30"
+  },
+  {
+   "id": "nsf-reu-2548191",
+   "title": "Genomics and Computational Biology",
+   "host": "University of Georgia Research Foundation Inc",
+   "city": "Athens",
+   "state": "GA",
+   "pi": "Holly Bik",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548191",
+   "summers": "2027-2029",
+   "students": 30,
+   "etap": true,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-09-30"
+  },
+  {
+   "id": "nsf-reu-2243206",
+   "title": "Genomics and Computational biology",
+   "host": "University of Georgia Research Foundation Inc",
+   "city": "Athens",
+   "state": "GA",
+   "pi": "Holly Bik",
+   "url": "http://www.genetics.uga.edu/FGCB",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2243206",
+   "summers": "2023-2025",
+   "students": 13,
+   "etap": true,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2244253",
+   "title": "Interdisciplinary Research Experiences in Nanotechnology and Biomedicine",
+   "host": "University of Georgia Research Foundation Inc",
+   "city": "Athens",
+   "state": "GA",
+   "pi": "Leidong Mao",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244253",
+   "etap": false,
+   "interests": [
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2349425",
+   "title": "Biological Materials and Processes (BioMaP)",
+   "host": "Iowa State University",
+   "city": "Ames",
+   "state": "IA",
+   "pi": "Ian Schneider",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349425",
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-2348724",
+   "title": "Sustainability Institute for Machine learning and Collaborative Open-source Development of Enzymatic Simulations (SIMCODES)",
+   "host": "Iowa State University",
+   "city": "Ames",
+   "state": "IA",
+   "pi": "Theresa Windus",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348724",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-07-31"
+  },
+  {
+   "id": "nsf-reu-2349121",
+   "title": "Computing for Health and Well-being",
+   "host": "University of Iowa",
+   "city": "Iowa City",
+   "state": "IA",
+   "pi": "Elizabeth Kleiman",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349121",
+   "etap": false,
+   "interests": [
+    "computational"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-03-31"
+  },
+  {
+   "id": "nsf-reu-2244169",
+   "title": "Microbiology at the host-pathogen interface",
+   "host": "University of Iowa",
+   "city": "Iowa City",
+   "state": "IA",
+   "pi": "David Weiss",
+   "url": "https://medicine.uiowa.edu/microbiology/education/summer-research-experience-undergraduates-reu-microbiology",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244169",
+   "summers": "2023-2025",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2348001",
+   "title": "Elements of Sustainability",
+   "host": "Regents of the University of Idaho",
+   "city": "Moscow",
+   "state": "ID",
+   "pi": "Kristopher Waynant",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348001",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2447421",
+   "title": "Plant Biology & Conservation Research Experiences for Undergraduates - From Genes to Ecosystems",
+   "host": "Chicago Horticultural Society",
+   "city": "Glencoe",
+   "state": "IL",
+   "pi": "Sarah Jones",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447421",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-04-30"
+  },
+  {
+   "id": "nsf-reu-2548268",
+   "title": "Wetlands in the modern world",
+   "host": "Lewis and Clark Community College",
+   "city": "Godfrey",
+   "state": "IL",
+   "pi": "Anthony Dell",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548268",
+   "summers": "2026-2028",
+   "students": 8,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-04-30"
+  },
+  {
+   "id": "nsf-reu-2447498",
+   "title": "Synthetic Biology at Northwestern: Data at all scales (SynBREU3.0)",
+   "host": "Northwestern University at Chicago",
+   "city": "Evanston",
+   "state": "IL",
+   "pi": "Gabriel Rocklin",
+   "url": "http://synbreu.northwestern.edu",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447498",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2150269",
+   "title": "Synthetic Biology at Northwestern: From Molecules to Society (SynBREU2.0)",
+   "host": "Northwestern University at Chicago",
+   "city": "Evanston",
+   "state": "IL",
+   "pi": "Danielle Tullman Ercek",
+   "url": "http://synbreu.northwestern.edu",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2150269",
+   "summers": "2022-2024",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2447314",
+   "title": "AI and Science Summer Lab: advancing AI-enabled scientific discovery across the physical and biological sciences",
+   "host": "University of Chicago",
+   "city": "Chicago",
+   "state": "IL",
+   "pi": "Kyle Chard",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447314",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-03-31"
+  },
+  {
+   "id": "nsf-reu-2548040",
+   "title": "IUSC: Biological Collections and the Extended Specimen for Innovative Research Experiences",
+   "host": "University of Illinois at Urbana-Champaign",
+   "city": "Urbana",
+   "state": "IL",
+   "pi": "Robin Warne",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548040",
+   "summers": "2027–2029",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-04-30"
+  },
+  {
+   "id": "nsf-reu-2447593",
+   "title": "Animal Behavior in Context",
+   "host": "Indiana University",
+   "city": "Bloomington",
+   "state": "IN",
+   "pi": "Laura Hurley",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447593",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab",
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2548451",
+   "title": "A Summer Research Experience in Structural and Computational Biology and Biophysics",
+   "host": "Purdue University",
+   "city": "West Lafayette",
+   "state": "IN",
+   "pi": "Nicholas Noinaj",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548451",
+   "summers": "2026-2028",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-04-30"
+  },
+  {
+   "id": "nsf-reu-2447103",
+   "title": "Genetic and Biochemical Analysis of Proteins",
+   "host": "Purdue University",
+   "city": "West Lafayette",
+   "state": "IN",
+   "pi": "Mark Hall",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447103",
+   "summers": "2025-2027",
+   "students": 8,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2150368",
+   "title": "Purdue Undergraduate Research Experiences for Plant Biology and Data Science (PURE-PD)",
+   "host": "Purdue University",
+   "city": "West Lafayette",
+   "state": "IN",
+   "pi": "Chao Cai",
+   "url": "https://ag.purdue.edu/cpb/intern/",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2150368",
+   "summers": "2022-2024",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2548189",
+   "title": "Integrative Cell and Molecular Biology",
+   "host": "University of Notre Dame",
+   "city": "Notre Dame",
+   "state": "IN",
+   "pi": "Xuemin Lu",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548189",
+   "students": 12,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-04-30"
+  },
+  {
+   "id": "nsf-reu-2349697",
+   "title": "Research Experiences for Undergraduates in Chemistry at Kansas State University",
+   "host": "Kansas State University",
+   "city": "Manhattan",
+   "state": "KS",
+   "pi": "Ryan Rafferty",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349697",
+   "summers": "2024-2026",
+   "students": 9,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-07-31"
+  },
+  {
+   "id": "nsf-reu-2447584",
+   "title": "The Stressed Life of Cells",
+   "host": "University of Kansas Center for Research Inc",
+   "city": "Lawrence",
+   "state": "KS",
+   "pi": "Lisa Timmons",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447584",
+   "summers": "2025–2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2349680",
+   "title": "Smart Polymer Composite Materials and Structures",
+   "host": "Louisiana State University",
+   "city": "Baton Rouge",
+   "state": "LA",
+   "pi": "Guoqiang Li",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349680",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2349224",
+   "title": "Research Experiences for Undergraduates in Genomics and Neuroscience",
+   "host": "Louisiana State University Health Sciences Center",
+   "city": "New Orleans",
+   "state": "LA",
+   "pi": "Fern Tsien",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349224",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab",
+    "neuroscience"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2447758",
+   "title": "Use-Inspired Research and Entrepreneurship For Health, Energy, and the Environment",
+   "host": "Tulane University",
+   "city": "New Orleans",
+   "state": "LA",
+   "pi": "Noshir Pesika",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447758",
+   "students": 8,
+   "etap": false,
+   "interests": [],
+   "region": "elsewhere",
+   "endsOn": "2028-08-31"
+  },
+  {
+   "id": "nsf-reu-2349548",
+   "title": "Biological Discovery in Woods Hole",
+   "host": "Marine Biological Laboratory",
+   "city": "Woods Hole",
+   "state": "MA",
+   "pi": "Allen Mensinger",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349548",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-10-31"
+  },
+  {
+   "id": "nsf-reu-2547457",
+   "title": "Control of Gene Expression for Biological Effect",
+   "host": "Trustees of Boston University",
+   "city": "Boston",
+   "state": "MA",
+   "pi": "Thomas Gilmore",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2547457",
+   "summers": "2026-2028",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-04-30"
+  },
+  {
+   "id": "nsf-reu-2349228",
+   "title": "Research Experiences in Integrative and Evolutionary Biology",
+   "host": "University of Massachusetts Boston",
+   "city": "Boston",
+   "state": "MA",
+   "pi": "Rachel Skvirsky",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349228",
+   "summers": "2024",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2243722",
+   "title": "Inclusion and Innovation in Medical Devices",
+   "host": "University of Massachusetts Lowell",
+   "city": "Lowell",
+   "state": "MA",
+   "pi": "Walfre Franco",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2243722",
+   "students": 8,
+   "etap": false,
+   "interests": [
+    "clinical",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-05-31"
+  },
+  {
+   "id": "nsf-reu-2545697",
+   "title": "AI in Sensing, Robotics, and Healthcare (AI-CARE)",
+   "host": "Johns Hopkins University",
+   "city": "Baltimore",
+   "state": "MD",
+   "pi": "Muyinatu Bell",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2545697",
+   "etap": false,
+   "interests": [
+    "computational",
+    "engineering"
+   ],
+   "region": "baltimore-dc",
+   "endsOn": "2029-09-30"
+  },
+  {
+   "id": "nsf-reu-2244506",
+   "title": "Program in Nanotechnology for Biology and Bioengineering",
+   "host": "Johns Hopkins University",
+   "city": "Baltimore",
+   "state": "MD",
+   "pi": "Denis Wirtz",
+   "url": "https://inbt.jhu.edu/education/undergraduate/nanobio-reu/",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244506",
+   "summers": "2023-2025",
+   "students": 14,
+   "etap": true,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "baltimore-dc",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2548171",
+   "title": "Renewal: Functional Genomics Research for Undergraduates",
+   "host": "Jackson Laboratory",
+   "city": "Bar Harbor",
+   "state": "ME",
+   "pi": "Laura Muller",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548171",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-04-30"
+  },
+  {
+   "id": "nsf-reu-2547299",
+   "title": "Comparative Animal Model Approaches to Regeneration and Aging",
+   "host": "Mount Desert Island Biological Laboratory",
+   "city": "Bar Harbor",
+   "state": "ME",
+   "pi": "Dustin Updike",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2547299",
+   "summers": "2026–2028",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-03-31"
+  },
+  {
+   "id": "nsf-reu-2547893",
+   "title": "Understanding complex rural environments through the integration of field, laboratory, and quantitative biology",
+   "host": "Michigan State University",
+   "city": "East Lansing",
+   "state": "MI",
+   "pi": "Jeffrey Conner",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2547893",
+   "summers": "2027-2029",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-10-31"
+  },
+  {
+   "id": "nsf-reu-2548105",
+   "title": "Summer Intensive Research Experiences in Neuroscience (SIREN)",
+   "host": "Regents of the University of Michigan - Ann Arbor",
+   "city": "Ann Arbor",
+   "state": "MI",
+   "pi": "Robert Duncan",
+   "url": "https://www.nsfetap.org/",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548105",
+   "summers": "2027-2029",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "neuroscience"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-09-30"
+  },
+  {
+   "id": "nsf-reu-2445518",
+   "title": "Michigan Summer Program in Cognition and Early Development (MSPICED)",
+   "host": "Regents of the University of Michigan - Ann Arbor",
+   "city": "Ann Arbor",
+   "state": "MI",
+   "pi": "Felix Warneken",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2445518",
+   "etap": false,
+   "interests": [
+    "policy",
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-09-30"
+  },
+  {
+   "id": "nsf-reu-2349246",
+   "title": "Undergraduate Research Addressing Global Challenges",
+   "host": "University of Minnesota-Twin Cities",
+   "city": "Minneapolis",
+   "state": "MN",
+   "pi": "Philippe Buhlmann",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349246",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab",
+    "global"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2546940",
+   "title": "Botany and Conservation Biology Research at the Missouri Botanical Garden",
+   "host": "Missouri Botanical Garden",
+   "city": "Saint Louis",
+   "state": "MO",
+   "pi": "Wendy Applequist",
+   "url": "http://www.mobot.org/reu",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2546940",
+   "summers": "2026-2028",
+   "students": 8,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-03-31"
+  },
+  {
+   "id": "nsf-reu-2548462",
+   "title": "Research Experiences for Undergraduates in Neuroscience",
+   "host": "University of Missouri-Columbia",
+   "city": "Columbia",
+   "state": "MO",
+   "pi": "Satish Nair",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548462",
+   "summers": "2027-2029",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "computational",
+    "lab",
+    "neuroscience",
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-08-31"
+  },
+  {
+   "id": "nsf-reu-2447627",
+   "title": "Ole Miss Physical Chemistry Summer Research Program REU",
+   "host": "University of Mississippi",
+   "city": "University",
+   "state": "MS",
+   "pi": "Nathan Hammer",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447627",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-08-31"
+  },
+  {
+   "id": "nsf-reu-2243249",
+   "title": "Interdisciplinary Study of the Politics of Place",
+   "host": "University of Mississippi",
+   "city": "University",
+   "state": "MS",
+   "pi": "James Thomas",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2243249",
+   "etap": false,
+   "interests": [
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2447675",
+   "title": "Deep Learning for Dynamical Systems in Biological and Physical Sciences",
+   "host": "University of Southern Mississippi",
+   "city": "Hattiesburg",
+   "state": "MS",
+   "pi": "Zhifu Xie",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447675",
+   "etap": false,
+   "interests": [
+    "public-health",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-06-30"
+  },
+  {
+   "id": "nsf-reu-2349320",
+   "title": "Sensing and Assembly Based on Non-Covalent Interactions",
+   "host": "University of Southern Mississippi",
+   "city": "Hattiesburg",
+   "state": "MS",
+   "pi": "Song Guo",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349320",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2349748",
+   "title": "Elevating Culturally Relevant Chemistry",
+   "host": "Montana State University",
+   "city": "Bozeman",
+   "state": "MT",
+   "pi": "Nicholas Stadie",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349748",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-2349117",
+   "title": "Microbiology of Low Oxygen Ecosystems (MLOxE) at Montana State",
+   "host": "Montana State University",
+   "city": "Bozeman",
+   "state": "MT",
+   "pi": "Frank Stewart",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349117",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2243010",
+   "title": "Algorithms and Optimization for Sustainability and Biology",
+   "host": "Montana State University",
+   "city": "Bozeman",
+   "state": "MT",
+   "pi": "Sean Yaw",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2243010",
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-01-31"
+  },
+  {
+   "id": "nsf-reu-2243955",
+   "title": "Modeling the Dynamics of Biological Systems",
+   "host": "North Carolina State University",
+   "city": "Raleigh",
+   "state": "NC",
+   "pi": "Stefanie Chen",
+   "url": "https://www.nsfetap.gov/",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2243955",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-01-31"
+  },
+  {
+   "id": "nsf-reu-2547823",
+   "title": "Summer Undergraduate Research Opportunity in Chemistry (SUROC) at UNC Chapel Hill",
+   "host": "University of North Carolina at Chapel Hill",
+   "city": "Chapel Hill",
+   "state": "NC",
+   "pi": "Sidney Wilkerson-Hill",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2547823",
+   "summers": "2027-2029",
+   "students": 8,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-08-31"
+  },
+  {
+   "id": "nsf-reu-2348675",
+   "title": "Multidisciplinary and Engaged Approaches to Youth and Community Well-Being",
+   "host": "University of North Carolina at Chapel Hill",
+   "city": "Chapel Hill",
+   "state": "NC",
+   "pi": "Shauna Cooper",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348675",
+   "etap": false,
+   "interests": [],
+   "region": "elsewhere",
+   "endsOn": "2027-06-30"
+  },
+  {
+   "id": "nsf-reu-2244043",
+   "title": "Chemistry for a Sustainable Future - an International Research Experience in the UK",
+   "host": "University of North Carolina Greensboro",
+   "city": "Greensboro",
+   "state": "NC",
+   "pi": "Norman Chiu",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244043",
+   "summers": "2023-2025",
+   "students": 8,
+   "etap": false,
+   "interests": [
+    "lab",
+    "global"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2447813",
+   "title": "Research Experiences for Undergraduates in Chemical Assembly at the University of Nebraska",
+   "host": "University of Nebraska-Lincoln",
+   "city": "Lincoln",
+   "state": "NE",
+   "pi": "Martha Morton",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447813",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2349858",
+   "title": "Undergraduate Research Opportunities in Biomedical Engineering Devices at the University of Nebraska-Lincoln",
+   "host": "University of Nebraska-Lincoln",
+   "city": "Lincoln",
+   "state": "NE",
+   "pi": "Eric Markvicka",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349858",
+   "etap": false,
+   "interests": [
+    "clinical",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-02-29"
+  },
+  {
+   "id": "nsf-reu-2547564",
+   "title": "Princeton Neuroscience Institute SYNAPSE Internship Program",
+   "host": "Princeton University",
+   "city": "Princeton",
+   "state": "NJ",
+   "pi": "Jesse Gomez",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2547564",
+   "summers": "2026–2028",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "neuroscience"
+   ],
+   "region": "nyc",
+   "endsOn": "2029-05-31"
+  },
+  {
+   "id": "nsf-reu-2349052",
+   "title": "Quantitative Rules of Life: General Theories across Biological Systems",
+   "host": "Santa Fe Institute",
+   "city": "Santa Fe",
+   "state": "NM",
+   "pi": "Christopher Kempes",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349052",
+   "summers": "2024-2026",
+   "students": 8,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2243754",
+   "title": "Research Experience for Undergraduates in Biosensing - Engineering Molecular or Nanoscale Signal Transducers for High-Performance Bio-Detection",
+   "host": "Board of Regents, NSHE, obo University of Nevada, Reno",
+   "city": "Reno",
+   "state": "NV",
+   "pi": "Xiaoshan Zhu",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2243754",
+   "students": 8,
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-2447694",
+   "title": "CSHL NSF-REU Bioinformatics and Computational Neuroscience Summer Undergraduate Program",
+   "host": "Cold Spring Harbor Laboratory",
+   "city": "Cold Spring Harbor",
+   "state": "NY",
+   "pi": "Peter Westcott",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447694",
+   "summers": "2025-2027",
+   "etap": true,
+   "interests": [
+    "computational",
+    "lab",
+    "neuroscience"
+   ],
+   "region": "nyc",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2349577",
+   "title": "Molecular Biology and Genetics of Cell Signaling",
+   "host": "Cornell University",
+   "city": "Ithaca",
+   "state": "NY",
+   "pi": "Jun Liu",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349577",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "nyc",
+   "endsOn": "2028-02-29"
+  },
+  {
+   "id": "nsf-reu-2548349",
+   "title": "Research Training in Basic and Applied Psychological Science",
+   "host": "CUNY Baruch College",
+   "city": "New York",
+   "state": "NY",
+   "pi": "Charles Scherbaum",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548349",
+   "etap": false,
+   "interests": [
+    "neuroscience",
+    "humanities"
+   ],
+   "region": "nyc",
+   "endsOn": "2029-08-31"
+  },
+  {
+   "id": "nsf-reu-2548397",
+   "title": "Skill-building for Community College Undergraduates in Plant Chemical Biology Research",
+   "host": "CUNY Borough of Manhattan Community College",
+   "city": "New York",
+   "state": "NY",
+   "pi": "Abel Navarro",
+   "url": "https://www.bmcc.cuny.edu/academics/departments/science/nsf-research-experience-for-undergraduates/",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548397",
+   "summers": "2027",
+   "students": 8,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "nyc",
+   "endsOn": "2029-09-30"
+  },
+  {
+   "id": "nsf-reu-2349686",
+   "title": "Intensive Mentored Research Experiences for Undergraduates (REU) in Psychology and Neuroscience",
+   "host": "CUNY Brooklyn College",
+   "city": "Brooklyn",
+   "state": "NY",
+   "pi": "Laura Rabin",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349686",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "neuroscience",
+    "humanities"
+   ],
+   "region": "nyc",
+   "endsOn": "2028-08-31"
+  },
+  {
+   "id": "nsf-reu-2548356",
+   "title": "Research and Training in Biochemistry, Biophysics and Biodesign (B3) for Undergraduates.",
+   "host": "CUNY City College",
+   "city": "New York",
+   "state": "NY",
+   "pi": "David Jeruzalmi",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548356",
+   "summers": "2027-2030",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab",
+    "clinical",
+    "engineering"
+   ],
+   "region": "nyc",
+   "endsOn": "2029-08-31"
+  },
+  {
+   "id": "nsf-reu-2447577",
+   "title": "Computing and Engineering for Safe and Healthy Digital Environment",
+   "host": "New York Institute of Technology",
+   "city": "New York",
+   "state": "NY",
+   "pi": "Nabi Sertac Artan",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447577",
+   "etap": false,
+   "interests": [
+    "engineering"
+   ],
+   "region": "nyc",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2547873",
+   "title": "Undergraduate Advanced Manufacturing Research for Biomedical Applications",
+   "host": "Rochester Institute of Tech",
+   "city": "Rochester",
+   "state": "NY",
+   "pi": "MD Ahasan Habib",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2547873",
+   "etap": false,
+   "interests": [
+    "clinical",
+    "engineering"
+   ],
+   "region": "nyc",
+   "endsOn": "2029-12-31"
+  },
+  {
+   "id": "nsf-reu-2548380",
+   "title": "Summer Research at the University at Albany's RNA Institute",
+   "host": "SUNY at Albany",
+   "city": "Albany",
+   "state": "NY",
+   "pi": "Andy Berglund",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548380",
+   "summers": "2026–2028",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab",
+    "clinical"
+   ],
+   "region": "nyc",
+   "endsOn": "2029-04-30"
+  },
+  {
+   "id": "nsf-reu-2349311",
+   "title": "Microbial Biofilm Development, Resistance, & Community Structure",
+   "host": "SUNY at Binghamton",
+   "city": "Binghamton",
+   "state": "NY",
+   "pi": "Caitlin Light",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349311",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [],
+   "region": "nyc",
+   "endsOn": "2028-02-29"
+  },
+  {
+   "id": "nsf-reu-2447431",
+   "title": "Undergraduate Research in Chemistry at Syracuse University",
+   "host": "Syracuse University",
+   "city": "Syracuse",
+   "state": "NY",
+   "pi": "Michael Sponsler",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447431",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "nyc",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2349344",
+   "title": "Using Microscopy to understand Form and Function Across Biological Scales (MicroFFABS)",
+   "host": "Syracuse University",
+   "city": "Syracuse",
+   "state": "NY",
+   "pi": "Heather Coleman",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349344",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "nyc",
+   "endsOn": "2027-10-31"
+  },
+  {
+   "id": "nsf-reu-2244031",
+   "title": "Nanophotonics, Quantum Photonics, and Vision/Biomedical Optics at the University of Rochester.",
+   "host": "University of Rochester",
+   "city": "Rochester",
+   "state": "NY",
+   "pi": "Andrew Berger",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244031",
+   "etap": false,
+   "interests": [
+    "clinical"
+   ],
+   "region": "nyc",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2348889",
+   "title": "Physics and Chemistry Research at The College of Wooster",
+   "host": "College of Wooster",
+   "city": "Wooster",
+   "state": "OH",
+   "pi": "Susan Lehman",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348889",
+   "students": 8,
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-03-31"
+  },
+  {
+   "id": "nsf-reu-2349468",
+   "title": "Summer Undergraduate Research in Chemistry and Biochemistry at Miami University",
+   "host": "Miami University",
+   "city": "Oxford",
+   "state": "OH",
+   "pi": "Carole Dabney-Smith",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349468",
+   "summers": "2024-2027",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-03-31"
+  },
+  {
+   "id": "nsf-reu-2548122",
+   "title": "Experimental and Computational Spectroscopy: Fundamental Probes of Molecules, Molecular Interactions, and Materials",
+   "host": "OHIO STATE UNIVERSITY, THE",
+   "city": "Columbus",
+   "state": "OH",
+   "pi": "John Herbert",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548122",
+   "summers": "2026–2028",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-03-31"
+  },
+  {
+   "id": "nsf-reu-2146474",
+   "title": "The Science of Language and the Language of Science",
+   "host": "OHIO STATE UNIVERSITY, THE",
+   "city": "Columbus",
+   "state": "OH",
+   "pi": "Nikole Patson",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2146474",
+   "etap": false,
+   "interests": [
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2050706",
+   "title": "Treatment-Related Research for Children with Social, Emotional, and Behavioral Problems",
+   "host": "Ohio University",
+   "city": "Athens",
+   "state": "OH",
+   "pi": "Frances Wymbs",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2050706",
+   "etap": false,
+   "interests": [
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2447854",
+   "title": "A Multi-disciplinary Research Experience in the Chemical Sciences at Oklahoma State University",
+   "host": "Oklahoma State University",
+   "city": "Stillwater",
+   "state": "OK",
+   "pi": "Gabriel Cook",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447854",
+   "summers": "2026-2028",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-02-29"
+  },
+  {
+   "id": "nsf-reu-2548005",
+   "title": "Integrative Biological Studies of Plant-Pollinator Dynamics in an Island Ecosystem",
+   "host": "University of Central Oklahoma",
+   "city": "Edmond",
+   "state": "OK",
+   "pi": "John Barthell",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548005",
+   "summers": "2026-2028",
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-04-30"
+  },
+  {
+   "id": "nsf-reu-2242815",
+   "title": "- Summer undergraduate research internships in ocean ecology, biogeochemistry, physical oceanography, and marine geology and geophysics in the CEOAS at OSU",
+   "host": "Oregon State University",
+   "city": "Corvallis",
+   "state": "OR",
+   "pi": "Mary Kelsey Lane",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2242815",
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2447626",
+   "title": "Integration of Biology and Materials in Chemical Engineering",
+   "host": "Pennsylvania State Univ University Park",
+   "city": "University Park",
+   "state": "PA",
+   "pi": "Esther Gomez",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447626",
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-04-30"
+  },
+  {
+   "id": "nsf-reu-2548201",
+   "title": "Novel Techniques and Applications in Catalysis Research Development and Molecular Dynamics",
+   "host": "University of Pennsylvania",
+   "city": "Philadelphia",
+   "state": "PA",
+   "pi": "Patrick Walsh",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548201",
+   "summers": "2027–2029",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-08-31"
+  },
+  {
+   "id": "nsf-reu-2446824",
+   "title": "Summer Research Experiences in the Interconnected Mind",
+   "host": "University of Pennsylvania",
+   "city": "Philadelphia",
+   "state": "PA",
+   "pi": "Gareth Roberts",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2446824",
+   "etap": false,
+   "interests": [
+    "neuroscience"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-09-30"
+  },
+  {
+   "id": "nsf-reu-2447359",
+   "title": "Interdisciplinary Training in the Learning Sciences",
+   "host": "University of Pittsburgh",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "pi": "Timothy Nokes-Malach",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447359",
+   "etap": false,
+   "interests": [
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-11-30"
+  },
+  {
+   "id": "nsf-reu-2447639",
+   "title": "Enhancing Knowledge Integration Through Undergraduate Research - Particle-based Functional Material for Energy, Sustainability, and Biomedicine",
+   "host": "University of Pittsburgh",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "pi": "Taryn Bayles",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447639",
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-08-31"
+  },
+  {
+   "id": "nsf-reu-2447798",
+   "title": "Training and Experimentation in Computational Biology (TECBio)",
+   "host": "University of Pittsburgh",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "pi": "Joseph Ayoob",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447798",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2548438",
+   "title": "Molecular Basis of Cellular Phenotypes (MBCP)",
+   "host": "Wistar Institute",
+   "city": "Philadelphia",
+   "state": "PA",
+   "pi": "David Zuzga",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548438",
+   "summers": "2027–2029",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab",
+    "clinical"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-10-31"
+  },
+  {
+   "id": "nsf-reu-2150060",
+   "title": "Molecular Basis of Cellular Phenotypes (MBCP) at The Wistar Institute",
+   "host": "Wistar Institute",
+   "city": "Philadelphia",
+   "state": "PA",
+   "pi": "David Zuzga",
+   "url": "https://wistar.org/education-training",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2150060",
+   "summers": "2023-2025",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-01-31"
+  },
+  {
+   "id": "nsf-reu-2349168",
+   "title": "Puerto Rico-Chemical Learning Integrated in Materials and Biomolecular applications (PR-CLIMB)",
+   "host": "University of Puerto Rico-Rio Piedras",
+   "city": "San Juan",
+   "state": "PR",
+   "pi": "Arthur Tinoco",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349168",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2150328",
+   "title": "Biology of Animal Movement and Performance",
+   "host": "Brown University",
+   "city": "Providence",
+   "state": "RI",
+   "pi": "Matthew Fuxjager",
+   "url": "http://fuxjagerlab/reu.com",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2150328",
+   "summers": "2022-2024",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2548324",
+   "title": "Emerging Frontiers in Biomaterials, Biomedical Engineering, and Biology at the University of Rhode Island",
+   "host": "University of Rhode Island",
+   "city": "Kingston",
+   "state": "RI",
+   "pi": "Samantha Meenach",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548324",
+   "etap": false,
+   "interests": [
+    "lab",
+    "clinical",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-07-31"
+  },
+  {
+   "id": "nsf-reu-2446835",
+   "title": "DESSA (Deep Eutectic Solvents, from Synthesis to Applications)",
+   "host": "Clemson University",
+   "city": "Clemson",
+   "state": "SC",
+   "pi": "Carlos Garcia",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2446835",
+   "summers": "2025-2027",
+   "students": 8,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-04-30"
+  },
+  {
+   "id": "nsf-reu-2349368",
+   "title": "Nature's machinery through the prism of Physics, Biology, Chemistry and Engineering",
+   "host": "Clemson University",
+   "city": "Clemson",
+   "state": "SC",
+   "pi": "Hugo Sanabria Hernandez",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349368",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-02-29"
+  },
+  {
+   "id": "nsf-reu-2349555",
+   "title": "A PUI Undergraduate Research Accelerator at Furman University",
+   "host": "Furman University",
+   "city": "Greenville",
+   "state": "SC",
+   "pi": "George Shields",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349555",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-07-31"
+  },
+  {
+   "id": "nsf-reu-2447877",
+   "title": "Lithium Sustainability, Mining, Recycling, and Technology (Li-SMART)",
+   "host": "South Dakota School of Mines and Technology",
+   "city": "Rapid City",
+   "state": "SD",
+   "pi": "Fan Zheng",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447877",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-04-30"
+  },
+  {
+   "id": "nsf-reu-2548016",
+   "title": "Interdisciplinary Computational Biology (iCompBio)",
+   "host": "University of Tennessee Chattanooga",
+   "city": "Chattanooga",
+   "state": "TN",
+   "pi": "Yingfeng Wang",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548016",
+   "summers": "2026-2028",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "public-health",
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-04-30"
+  },
+  {
+   "id": "nsf-reu-2149956",
+   "title": "Interdisciplinary Computational Biology (iCompBio)",
+   "host": "University of Tennessee Chattanooga",
+   "city": "Chattanooga",
+   "state": "TN",
+   "pi": "Yingfeng Wang",
+   "url": "http://utc.edu/icompbio",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2149956",
+   "summers": "2022-2024",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "public-health",
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2349274",
+   "title": "Research Experiences for Deaf and Hard of Hearing Students in Molecular Signaling - How Cells and Organisms Make Decisions",
+   "host": "University of Tennessee Knoxville",
+   "city": "Knoxville",
+   "state": "TN",
+   "pi": "Elena Shpak",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349274",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-02-28"
+  },
+  {
+   "id": "nsf-reu-2349507",
+   "title": "Program in Chemical Biology",
+   "host": "Vanderbilt University",
+   "city": "Nashville",
+   "state": "TN",
+   "pi": "David Cliffel",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349507",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2348793",
+   "title": "Program for Access to Training in Health Informatics (PATHI)",
+   "host": "Vanderbilt University Medical Center",
+   "city": "Nashville",
+   "state": "TN",
+   "pi": "Kim Unertl",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348793",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "clinical"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2349522",
+   "title": "Research Experiences for Community College Students in Chemistry and Biochemistry at Texas A&M University-Commerce",
+   "host": "EAST TEXAS A&M UNIVERSITY",
+   "city": "Commerce",
+   "state": "TX",
+   "pi": "Stephen Starnes",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349522",
+   "summers": "2025-2028",
+   "students": 9,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-08-31"
+  },
+  {
+   "id": "nsf-reu-2447670",
+   "title": "Advancing Data Science in the Public Interest",
+   "host": "Southern Methodist University",
+   "city": "Dallas",
+   "state": "TX",
+   "pi": "Monnie McGee",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447670",
+   "etap": false,
+   "interests": [
+    "computational",
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-11-30"
+  },
+  {
+   "id": "nsf-reu-2447897",
+   "title": "- Summer Undergraduate Research Program in Biochemistry",
+   "host": "Texas A&M AgriLife Research",
+   "city": "College Station",
+   "state": "TX",
+   "pi": "Margaret Glasner",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447897",
+   "summers": "2025-2027",
+   "students": 11,
+   "etap": true,
+   "interests": [
+    "lab",
+    "clinical"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2349410",
+   "title": "Summer Undergraduate Research in Genetics and Genomics (SURGe)",
+   "host": "Texas A&M AgriLife Research",
+   "city": "College Station",
+   "state": "TX",
+   "pi": "William Murphy",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349410",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2447571",
+   "title": "Chemistry for a Changing Gulf Coast",
+   "host": "Texas A&M University",
+   "city": "College Station",
+   "state": "TX",
+   "pi": "Joanna Maria San Pedro",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447571",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-03-31"
+  },
+  {
+   "id": "nsf-reu-2447856",
+   "title": "Undergraduate Research Experiences in Artificial Intelligence, Data Analytics, and Mixed Reality for Smart and Connected Health",
+   "host": "Texas State University - San Marcos",
+   "city": "San Marcos",
+   "state": "TX",
+   "pi": "Damian Valles Molina",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447856",
+   "etap": false,
+   "interests": [
+    "computational"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-03-31"
+  },
+  {
+   "id": "nsf-reu-2348695",
+   "title": "Opportunities for Undergraduate Research in Human Development and Family Sciences (OUR HDFS) Fellowship Program",
+   "host": "Texas State University - San Marcos",
+   "city": "San Marcos",
+   "state": "TX",
+   "pi": "Priscilla Goble",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348695",
+   "etap": false,
+   "interests": [],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-2447861",
+   "title": "Chemistry Research Experiences for Early-Stage Undergraduates through Collaborative HSI Partnerships",
+   "host": "University of North Texas",
+   "city": "Denton",
+   "state": "TX",
+   "pi": "LeGrande Slaughter",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447861",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-04-30"
+  },
+  {
+   "id": "nsf-reu-2349109",
+   "title": "Population Studies and the Legal System",
+   "host": "University of Texas at Austin",
+   "city": "Austin",
+   "state": "TX",
+   "pi": "Michael Sierra-Arévalo",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349109",
+   "students": 12,
+   "etap": false,
+   "interests": [
+    "policy"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2548274",
+   "title": "Research and Leadership Enabling Advanced Discoveries (RLEAD) in Chemical Nanoscience for Undergraduate Students",
+   "host": "William Marsh Rice University",
+   "city": "Houston",
+   "state": "TX",
+   "pi": "Angel Marti",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548274",
+   "summers": "2027-2029",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-06-30"
+  },
+  {
+   "id": "nsf-reu-2349731",
+   "title": "Research at the interface between engineering and medicine (ENGMED)",
+   "host": "William Marsh Rice University",
+   "city": "Houston",
+   "state": "TX",
+   "pi": "Marcia O'Malley",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349731",
+   "etap": false,
+   "interests": [
+    "lab",
+    "clinical",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-06-30"
+  },
+  {
+   "id": "nsf-reu-2241704",
+   "title": "Translating Research in the Psychological Sciences to the Real World",
+   "host": "William Marsh Rice University",
+   "city": "Houston",
+   "state": "TX",
+   "pi": "Patricia DeLucia",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2241704",
+   "etap": false,
+   "interests": [
+    "clinical",
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-2447859",
+   "title": "Experimental and Computational Chemistry of Materials and Bio-Molecular Systems",
+   "host": "University of Utah",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "pi": "Ming Hammond",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447859",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-07-31"
+  },
+  {
+   "id": "nsf-reu-2349129",
+   "title": "Intelligent Systems for Healthcare, Imaging, Communications and Infrastructure",
+   "host": "University of Utah",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "pi": "Jamesina Simpson",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349129",
+   "etap": false,
+   "interests": [],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-2548434",
+   "title": "STEM for Plant Health (Plant-STEM)",
+   "host": "Utah State University",
+   "city": "Logan",
+   "state": "UT",
+   "pi": "David Britt",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548434",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-06-30"
+  },
+  {
+   "id": "nsf-reu-2447443",
+   "title": "Saving Critically Endangered Species and Habitats: Next-generation Education, Research, and Training for Conservation Biologists",
+   "host": "George Mason University",
+   "city": "Fairfax",
+   "state": "VA",
+   "pi": "Cody Edwards",
+   "url": "https://smconservation.gmu.edu/nsf-reu/",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447443",
+   "summers": "2026-2028",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "baltimore-dc",
+   "endsOn": "2028-09-30"
+  },
+  {
+   "id": "nsf-reu-2447503",
+   "title": "A Summer Research Program that Integrates Deaf, Hearing and Sign Language Interpreting Students to Advance Chemistry Research and to Enhance Community Outreach",
+   "host": "James Madison University",
+   "city": "Harrisonburg",
+   "state": "VA",
+   "pi": "Nathan Wright",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447503",
+   "summers": "2025-2027",
+   "students": 12,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "baltimore-dc",
+   "endsOn": "2028-03-31"
+  },
+  {
+   "id": "nsf-reu-2050915",
+   "title": "Biological Data Science for Community College Students: Transition to Academic and Research Independence",
+   "host": "James Madison University",
+   "city": "Harrisonburg",
+   "state": "VA",
+   "pi": "Corey Cleland",
+   "url": "http://www.jmu.edu/biology/reu",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2050915",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "baltimore-dc",
+   "endsOn": "2027-01-31"
+  },
+  {
+   "id": "nsf-reu-2447802",
+   "title": "Multi-Scale Systems Bioengineering and Biomedical Data Sciences",
+   "host": "University of Virginia Main Campus",
+   "city": "Charlottesville",
+   "state": "VA",
+   "pi": "Timothy Allen",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447802",
+   "etap": false,
+   "interests": [
+    "cancer",
+    "computational",
+    "lab",
+    "clinical",
+    "engineering"
+   ],
+   "region": "baltimore-dc",
+   "endsOn": "2028-04-30"
+  },
+  {
+   "id": "nsf-reu-2349462",
+   "title": "Ecology, Evolution, and Behavior Field Research at Mountain Lake Biological Station",
+   "host": "University of Virginia Main Campus",
+   "city": "Charlottesville",
+   "state": "VA",
+   "pi": "Edmund Brodie",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349462",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab",
+    "humanities"
+   ],
+   "region": "baltimore-dc",
+   "endsOn": "2027-09-30"
+  },
+  {
+   "id": "nsf-reu-2349211",
+   "title": "Mechanobiology at VCU",
+   "host": "Virginia Commonwealth University",
+   "city": "Richmond",
+   "state": "VA",
+   "pi": "Rebecca Heise",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349211",
+   "students": 12,
+   "etap": false,
+   "interests": [
+    "lab",
+    "clinical",
+    "engineering"
+   ],
+   "region": "baltimore-dc",
+   "endsOn": "2027-04-30"
+  },
+  {
+   "id": "nsf-reu-2446018",
+   "title": "Novel Genome-Scale Technologies and Big Data Science",
+   "host": "University of Washington",
+   "city": "Seattle",
+   "state": "WA",
+   "pi": "Christine Queitsch",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2446018",
+   "summers": "2025-2027",
+   "etap": true,
+   "interests": [
+    "computational",
+    "lab",
+    "clinical",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-05-31"
+  },
+  {
+   "id": "nsf-reu-2349492",
+   "title": "Robustness and Resilience of Aquatic Biological Systems",
+   "host": "Washington State University",
+   "city": "Pullman",
+   "state": "WA",
+   "pi": "Erica Crespi",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349492",
+   "summers": "2025-2027",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-1757711",
+   "title": "Regional Atmospheric Chemistry: Measurement, Modeling and Big Data in the Pacific Northwest",
+   "host": "Washington State University",
+   "city": "Pullman",
+   "state": "WA",
+   "pi": "Shelley Pressley",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1757711",
+   "etap": false,
+   "interests": [
+    "computational",
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-06-30"
+  },
+  {
+   "id": "nsf-reu-2348950",
+   "title": "Psychology Research Experience Program",
+   "host": "University of Wisconsin-Madison",
+   "city": "Madison",
+   "state": "WI",
+   "pi": "Bradley Postle",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348950",
+   "etap": false,
+   "interests": [
+    "neuroscience",
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-08-31"
+  },
+  {
+   "id": "nsf-reu-2349028",
+   "title": "Cellular and Molecular Biology of Stress (CMBS): Exploring the Complexities of Adaptation and Resilience",
+   "host": "University of Wisconsin-Madison",
+   "city": "Madison",
+   "state": "WI",
+   "pi": "Amber Robertson Smith",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349028",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2447228",
+   "title": "Translational Research in Behavior Science",
+   "host": "West Virginia University Research Corporation",
+   "city": "Morgantown",
+   "state": "WV",
+   "pi": "Kathryn Kestner",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2447228",
+   "etap": false,
+   "interests": [
+    "humanities"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-11-30"
+  },
+  {
+   "id": "nsf-reu-2349762",
+   "title": "A Community College Based REU Site for the Wyoming Region",
+   "host": "University of Wyoming",
+   "city": "Laramie",
+   "state": "WY",
+   "pi": "Elliott Hulley",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349762",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": false,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-04-30"
+  }
+ ],
+ "leads": []
+}

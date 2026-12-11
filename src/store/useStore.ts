@@ -6,6 +6,7 @@ import { toOutreachStatus } from '../engine/outreach';
 import { saveFile } from '../lib/saveFile';
 import { mentorsOf, programsOf } from '../data/researchData';
 import { syncWriters } from '../engine/letterWriters';
+import { normalizePositions } from '../engine/positions';
 
 /** Never change this: a new key would hide every saved browser's data after the next deploy. */
 export const STORAGE_KEY = 'med-school-planner:v1';
@@ -54,6 +55,7 @@ export function normalize(raw: unknown): AppState {
     internships: normalizeInternships(s.internships),
     awards: normalizeAwards(s.awards),
     letterWriters: [],
+    clubPositions: normalizePositions(s.clubPositions),
   };
   const writers = Array.isArray(s.letterWriters) ? s.letterWriters.filter((w) => w && typeof w.id === 'string' && typeof w.name === 'string') : [];
   return syncWriters({ ...state, letterWriters: writers }, localDate(), uid);
