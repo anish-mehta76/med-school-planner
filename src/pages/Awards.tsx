@@ -28,8 +28,9 @@ import {
   withAwardStatus,
 } from '../engine/awards';
 import { daysUntil, dueLabel, lettersIn, lettersNeeded, materials, waitingOn } from '../engine/internships';
-import { AWARD_CATALOG, fromCatalog, type CatalogAward } from '../data/awardCatalog';
-import { ProgramLookup, SuggestedView } from '../components/Programs';
+import { fromCatalog, type CatalogAward } from '../data/awardCatalog';
+import { ProgramLookup, RecheckNote, SuggestedView } from '../components/Programs';
+import { ALL_AWARDS } from '../data/refreshData';
 import { LetterWriters } from '../components/LetterWriters';
 import { Ext, LettersPanel, Progress, RecommendersEditor, RequirementsEditor, RequirementsPanel } from '../components/ApplicationEditors';
 import { Empty, Modal } from '../components/ui';
@@ -71,9 +72,9 @@ function Stage({ status }: { status: AwardStatus }) {
 
 // ── Program list ──────────────────────────────────────────────────────────
 
-const groupAward = (c: CatalogAward) => (c.level === 'national' ? 'National' : c.school?.name ?? 'Other');
+const groupAward = (c: CatalogAward) => (c.found ? 'Found automatically (not hand-checked)' : c.level === 'national' ? 'National' : c.school?.name ?? 'Other');
 const LOOKUP = {
-  all: AWARD_CATALOG,
+  all: ALL_AWARDS,
   groupOf: groupAward,
   placeholder: 'Type an award, e.g. PURA, UURF, Goldwater, Truman',
   addHint: 'Add it by hand with Add award; the form takes the same details. Paid internships like the NIH SIP are on the Internships page.',
@@ -520,6 +521,7 @@ function AwardCard({ a, open, onToggle, onEdit, now, year }: { a: Award; open: b
                     </a>
                   ))}
                   {a.checkedOn && <span className="muted small">Checked {formatDate(a.checkedOn)}</span>}
+                  <RecheckNote id={a.catalogId} />
                 </span>
               </Fact>
             ) : null}
@@ -744,7 +746,7 @@ export default function Awards() {
           {tab === 'letters' ? (
             <LetterWriters here="award" onOpen={openCard} />
           ) : tab === 'suggested' ? (
-            <SuggestedView all={AWARD_CATALOG} trackedIds={trackedIds} onPick={pick} noun="awards" showRegions={false} extra={(c) => c.amountNote} />
+            <SuggestedView all={ALL_AWARDS} trackedIds={trackedIds} onPick={pick} noun="awards" showRegions={false} extra={(c) => c.amountNote} />
           ) : (
             <>
               <div className="chips chips-scroll" role="group" aria-label="Filter by status">

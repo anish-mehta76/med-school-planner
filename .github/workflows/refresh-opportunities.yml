@@ -1,0 +1,50 @@
+name: Refresh opportunities
+
+# Rechecks the award, scholarship and internship lists twice a week (scripts/refresh-opportunities.ts):
+# flags programs whose pages are gone or show new dates, lists NSF REU sites from NSF's public
+# API, and, if the ANTHROPIC_API_KEY repository secret is set (Settings → Secrets and variables
+# → Actions), searches the web once a week for new scholarships, grants and research programs.
+# Without the secret, the first two steps still run. Results go in src/data/opportunityRefresh.json.
+on:
+  schedule:
+    - cron: '41 10 * * 2,5' # Tuesdays and Fridays, 10:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-opportunities
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Refresh program lists
+        run: npm run refresh-opportunities
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # The run report (what to recheck, new finds to review) stays out of the repo; download it here.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opportunity-refresh-report
+          path: reports/*-opportunity-refresh.md
+          retention-days: 30
+      - run: npm test
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/opportunityRefresh.json
+          git diff --cached --quiet && echo "No changes." && exit 0
+          git commit -m "Update opportunity refresh data"
+          git push

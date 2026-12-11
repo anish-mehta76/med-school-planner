@@ -4986,3 +4986,24 @@ button.pipe-step:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Opportunity refresher: found entries and recheck notes */
+.tag-found {
+  background: var(--surface-2);
+  border: 1px dashed var(--border-control);
+}
+.tag-recheck {
+  color: var(--below);
+}
+.recheck-note {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-start;
+  margin: var(--sp-1) 0 0;
+  color: var(--below);
+  flex-basis: 100%;
+}
+.recheck-note svg {
+  flex: none;
+  margin-top: 2px;
+}

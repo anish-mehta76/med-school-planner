@@ -52,6 +52,8 @@ export interface CatalogEntry {
   checkedOn: string;
   /** What we couldn't confirm. */
   caution?: string;
+  /** Added by the automatic refresher (NSF records or the web search), not hand-checked. */
+  found?: boolean;
 }
 
 export const norm = (s: string) =>

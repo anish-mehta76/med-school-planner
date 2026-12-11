@@ -23,9 +23,10 @@ import {
 } from '../engine/internships';
 import { Empty, Modal } from '../components/ui';
 import { syncWriters } from '../engine/letterWriters';
-import { ProgramLookup, SuggestedView } from '../components/Programs';
+import { ProgramLookup, RecheckNote, SuggestedView } from '../components/Programs';
+import { ALL_INTERNSHIPS } from '../data/refreshData';
 import { LetterWriters } from '../components/LetterWriters';
-import { INTERNSHIP_CATALOG, internshipFromCatalog, type CatalogInternship } from '../data/internshipCatalog';
+import { internshipFromCatalog, type CatalogInternship } from '../data/internshipCatalog';
 import { REGION_LABEL } from '../data/catalog';
 import { formatDate, formatDateShort } from '../lib/format';
 import { StackBar, Timeline } from '../components/viz';
@@ -68,9 +69,10 @@ function Stage({ status }: { status: InternshipStatus }) {
 
 // ── Program list ──────────────────────────────────────────────────────────
 
-const groupInternship = (c: CatalogInternship) => REGION_LABEL[c.region ?? 'elsewhere'];
+const groupInternship = (c: CatalogInternship) =>
+  c.id.startsWith('nsf-reu-') ? `NSF REU sites · ${REGION_LABEL[c.region ?? 'elsewhere']}` : c.found ? 'Found automatically (not hand-checked)' : REGION_LABEL[c.region ?? 'elsewhere'];
 const LOOKUP = {
-  all: INTERNSHIP_CATALOG,
+  all: ALL_INTERNSHIPS,
   groupOf: groupInternship,
   placeholder: 'Type a program, e.g. NIH SIP, QSURE, Fred Hutch, CRI',
   addHint: 'Add it by hand with Add internship; the form takes the same details.',
@@ -482,6 +484,7 @@ function InternshipCard({ i, open, onToggle, onEdit, now }: { i: Internship; ope
                     </a>
                   ))}
                   {i.checkedOn && <span className="muted small">Checked {formatDate(i.checkedOn)}</span>}
+                  <RecheckNote id={i.catalogId} />
                 </dd>
               </>
             ) : null}
@@ -700,7 +703,7 @@ export default function Internships() {
             <LetterWriters here="internship" onOpen={openCard} />
           ) : tab === 'suggested' ? (
             <SuggestedView
-              all={INTERNSHIP_CATALOG}
+              all={ALL_INTERNSHIPS}
               trackedIds={trackedIds}
               onPick={pick}
               noun="internships"
