@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ClubPosition } from '../types';
 import { normalize } from '../store/useStore';
-import { leadershipClubs, looksLikeLeadership, normalizePositions, savePosition } from './positions';
+import { leadershipClubs, looksLikeLeadership, movePositions, normalizePositions, positionsKey, savePosition } from './positions';
 
 const member: ClubPosition = {
   id: 'a',
@@ -83,5 +83,45 @@ describe('club positions', () => {
       'abc health': [member],
     });
     expect(normalize({ clubPositions: 'nope' }).clubPositions).toBeUndefined();
+  });
+});
+
+describe('positions on single entries', () => {
+  const officer: ClubPosition = { id: 'p', title: 'Teacher coordinator', startDate: '2027-02-01', leadership: true };
+  const splash = { id: 's1' };
+
+  it('keeps a single entry\'s positions under the entry, and a club\'s under the club', () => {
+    expect(positionsKey(splash)).toBe('exp:s1');
+    expect(positionsKey({ id: 'x', group: ' ABC Health ' })).toBe('abc health');
+  });
+
+  it('merges an entry\'s positions into the club it joins', () => {
+    const pos = { 'exp:s1': [officer], 'abc health': [member] };
+    const out = movePositions(pos, splash, { id: 's1', group: 'ABC Health' }, []);
+    expect(out['exp:s1']).toBeUndefined();
+    expect(out['abc health'].map((p) => p.id)).toEqual(['p', 'a']);
+  });
+
+  it('gives a club\'s positions to its last entry when it leaves', () => {
+    const pos = { 'abc health': [member] };
+    expect(movePositions(pos, { id: 'e1', group: 'ABC Health' }, { id: 'e1' }, [{ id: 'e1' }])).toEqual({ 'exp:e1': [member] });
+  });
+
+  it('leaves the club\'s positions when other entries remain in it', () => {
+    const pos = { 'abc health': [member] };
+    const others = [{ id: 'e1' }, { id: 'e2', group: 'ABC Health' }];
+    expect(movePositions(pos, { id: 'e1', group: 'ABC Health' }, { id: 'e1' }, others)).toBe(pos);
+  });
+
+  it('carries positions along when a club\'s last entry renames it', () => {
+    const pos = { 'abc health': [member] };
+    const out = movePositions(pos, { id: 'e1', group: 'ABC Health' }, { id: 'e1', group: 'ABC Health Org' }, [{ id: 'e1', group: 'ABC Health Org' }]);
+    expect(out).toEqual({ 'abc health org': [member] });
+  });
+
+  it('changes nothing for new entries or edits that keep the same home', () => {
+    const pos = { 'exp:s1': [officer] };
+    expect(movePositions(pos, undefined, splash, [])).toBe(pos);
+    expect(movePositions(pos, splash, { id: 's1' }, [])).toBe(pos);
   });
 });
