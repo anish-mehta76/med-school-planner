@@ -3,6 +3,12 @@ import type { ClubPosition } from '../types';
 /** The key positions are stored under: the "Part of" name, trimmed and lowercased. */
 export const clubKey = (name: string) => name.trim().toLowerCase();
 
+/**
+ * Where an experience's positions are kept: under its club when "Part of" is filled in,
+ * otherwise under the entry itself (e.g. Splash, a club with a single entry).
+ */
+export const positionsKey = (e: { id: string; group?: string }) => (e.group?.trim() ? clubKey(e.group) : `exp:${e.id}`);
+
 /** Common titles offered as suggestions. */
 export const POSITION_SUGGESTIONS = [
   'General member',
@@ -36,6 +42,27 @@ export function savePosition(list: ClubPosition[], p: ClubPosition, keepOthers =
     next = next.map((x) => (x.id !== p.id && !x.endDate && x.startDate <= p.startDate ? { ...x, endDate: p.startDate } : x));
   }
   return sortPositions(next);
+}
+
+/**
+ * Moves positions when an edit changes where they're kept: an entry joins a club (its positions
+ * merge into the club's), the last entry leaves a club or renames it (the club's go with it).
+ * `experiences` is the list after the edit. Returns `pos` unchanged when nothing moves.
+ */
+export function movePositions(
+  pos: Record<string, ClubPosition[]>,
+  before: { id: string; group?: string } | undefined,
+  after: { id: string; group?: string },
+  experiences: { id: string; group?: string }[],
+): Record<string, ClubPosition[]> {
+  if (!before) return pos;
+  const from = positionsKey(before);
+  const to = positionsKey(after);
+  if (from === to || !pos[from]?.length) return pos;
+  // Others still in the old club keep its positions.
+  if (!from.startsWith('exp:') && experiences.some((x) => x.id !== after.id && x.group?.trim() && clubKey(x.group) === from)) return pos;
+  const { [from]: moved, ...rest } = pos;
+  return { ...rest, [to]: sortPositions([...(pos[to] ?? []), ...moved]) };
 }
 
 /** Number of clubs where you hold or held a leadership position. */

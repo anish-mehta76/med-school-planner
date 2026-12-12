@@ -27,6 +27,16 @@ export function sampleState(): AppState {
       return { id: uid(), date: localDate(d), hours };
     });
 
+  const splash = exp({
+    title: 'Splash teacher',
+    organization: 'Splash',
+    category: 'teaching',
+    startDate: `${y - 1}-10-01`,
+    ongoing: true,
+    baseHours: 24,
+    description: 'Teach a one-day class on the chemistry of medicines to visiting high school students.',
+  });
+
   return {
     ...s,
     profile: { name: 'Sample Student', school: 'State University', gradYear: y + 2, applicationYear: y + 1 },
@@ -57,6 +67,7 @@ export function sampleState(): AppState {
       }),
       exp({ title: 'Habitat for Humanity build days', organization: 'Habitat Campus Chapter', category: 'nonclinical-volunteer', startDate: `${y - 1}-03-01`, endDate: `${y - 1}-05-01`, baseHours: 30 }),
       exp({ title: 'Organic chemistry tutor', organization: 'Learning Center', category: 'teaching', startDate: `${y}-01-10`, ongoing: true, hoursPerWeek: 3, baseHours: 60 }),
+      splash,
       exp({
         title: 'Our Daily Bread meal service',
         organization: 'Our Daily Bread',
@@ -80,8 +91,9 @@ export function sampleState(): AppState {
         description: 'Lead short health workshops for middle schoolers in an after-school program.',
       }),
     ],
-    // Positions held in a club are kept by its "Part of" name (see Experiences → the club's header).
+    // Positions are kept under the club's "Part of" name, or under the entry itself when it stands alone.
     clubPositions: {
+      [`exp:${splash.id}`]: [{ id: uid(), title: 'Teacher', startDate: `${y - 1}-10-01`, leadership: false }],
       [clubKey('ABC Health')]: [
         { id: uid(), title: 'Treasurer', startDate: `${y}-01-15`, leadership: true },
         { id: uid(), title: 'General member', startDate: `${y - 1}-09-15`, endDate: `${y}-01-15`, leadership: false },

@@ -4,7 +4,7 @@ import type { Category, ClubPosition, Experience } from '../types';
 import { localDate, setState, uid, useStore } from '../store/useStore';
 import { AMCAS_DESC_LIMIT, AMCAS_MAX_ENTRIES, CATEGORY_LABELS } from '../data/benchmarks';
 import { amcasSlots, experienceHours } from '../engine/gaps';
-import { clubKey, looksLikeLeadership, POSITION_SUGGESTIONS, savePosition, sortPositions } from '../engine/positions';
+import { clubKey, looksLikeLeadership, movePositions, POSITION_SUGGESTIONS, positionsKey, savePosition, sortPositions } from '../engine/positions';
 import { Empty, Modal } from '../components/ui';
 import { formatDate, formatHours, formatMonth } from '../lib/format';
 import { MiniBars, StackBar } from '../components/viz';
@@ -62,17 +62,12 @@ function save(e: Experience, before?: Experience) {
   }
   const group = e.group?.trim() || undefined;
   upsert({ ...e, group });
-  const from = before?.group?.trim() ? clubKey(before.group) : '';
-  const to = group ? clubKey(group) : '';
-  if (from && to && from !== to) {
-    // Renaming a club's last entry renames the club: bring its positions along.
-    setState((s) => {
-      const pos = s.clubPositions ?? {};
-      if (!pos[from] || pos[to] || s.experiences.some((x) => x.group && clubKey(x.group) === from)) return s;
-      const { [from]: moved, ...rest } = pos;
-      return { ...s, clubPositions: { ...rest, [to]: moved } };
-    });
-  }
+  // Joining, leaving or renaming a club takes positions along (see movePositions).
+  setState((s) => {
+    const pos = s.clubPositions ?? {};
+    const next = movePositions(pos, before, { ...e, group }, s.experiences);
+    return next === pos ? s : { ...s, clubPositions: next };
+  });
 }
 
 function upsert(e: Experience) {
@@ -112,7 +107,7 @@ function ExperienceForm({ initial, onClose, onDelete }: { initial: Experience; o
             <option key={g} value={g} />
           ))}
         </datalist>
-        <span className="hint">A club or program behind this. Entries with the same name are shown together, count as one AMCAS slot, and get an Add position button for roles you hold in the club.</span>
+        <span className="hint">A club or program with several entries under it. Entries with the same name are shown together, count as one AMCAS slot, and share one list of positions. A club with a single entry doesn't need this: add positions on its card.</span>
       </label>
       <label>
         Organization
@@ -276,8 +271,7 @@ function blankPosition(): ClubPosition {
   return { id: uid(), title: '', startDate: today(), leadership: true };
 }
 
-function Positions({ club, onClose }: { club: string; onClose: () => void }) {
-  const key = clubKey(club);
+function Positions({ posKey: key, club, onClose }: { posKey: string; club: string; onClose: () => void }) {
   const list = sortPositions(useStore().clubPositions?.[key] ?? []);
   const [p, setP] = useState<ClubPosition>(blankPosition);
   const [ongoing, setOngoing] = useState(true);
@@ -446,10 +440,27 @@ function PositionSummary({ list }: { list: ClubPosition[] }) {
   );
 }
 
+/** What a single entry's positions are labeled with: the club or organization, else the role. */
+const positionsName = (e: Experience) => e.organization.trim() || e.title;
+
 const span = (e: Experience) => `${formatMonth(e.startDate)} – ${e.ongoing ? 'present' : e.endDate ? formatMonth(e.endDate) : 'end date not set'}`;
 const latest = (list: Experience[]) => list.reduce((m, e) => (e.startDate > m ? e.startDate : m), '');
 
-function ExpCard({ e, inGroup, onLog, onEdit }: { e: Experience; inGroup?: boolean; onLog: () => void; onEdit: () => void }) {
+function ExpCard({
+  e,
+  inGroup,
+  positions,
+  onLog,
+  onEdit,
+  onPositions,
+}: {
+  e: Experience;
+  inGroup?: boolean;
+  positions?: ClubPosition[];
+  onLog: () => void;
+  onEdit: () => void;
+  onPositions?: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const long = e.description.length > 220;
   return (
@@ -470,6 +481,7 @@ function ExpCard({ e, inGroup, onLog, onEdit }: { e: Experience; inGroup?: boole
           {e.organization && ` · ${e.organization}`} · {span(e)}
           {e.hoursPerWeek ? ` · ${formatHours(e.hoursPerWeek)}/week` : ''}
         </p>
+        {positions && <PositionSummary list={positions} />}
         {e.description && <p className={`exp-desc ${open ? 'open' : ''}`}>{e.description}</p>}
         {long && (
           <button className="link-btn small" onClick={() => setOpen(!open)} aria-expanded={open}>
@@ -492,6 +504,11 @@ function ExpCard({ e, inGroup, onLog, onEdit }: { e: Experience; inGroup?: boole
           <button className="btn btn-small" onClick={onLog}>
             Log hours
           </button>
+          {onPositions && (
+            <button className="btn btn-small btn-ghost" onClick={onPositions} aria-label={`Positions for ${positionsName(e)}`}>
+              {positions?.length ? 'Positions' : 'Add position'}
+            </button>
+          )}
           <button className="btn btn-small btn-ghost" onClick={onEdit} aria-label={`Edit ${e.title}`}>
             Edit
           </button>
@@ -503,7 +520,7 @@ function ExpCard({ e, inGroup, onLog, onEdit }: { e: Experience; inGroup?: boole
 
 type HistoryEvent =
   | { date: string; exp: Experience; kind: 'session' | 'start' | 'end' | 'desc'; hours?: number; text?: string }
-  | { date: string; exp?: undefined; kind: 'role-start' | 'role-end'; club: string; title: string; hours?: undefined; text?: undefined };
+  | { date: string; exp?: undefined; kind: 'role-start' | 'role-end'; posKey: string; club: string; title: string; hours?: undefined; text?: undefined };
 
 function History({
   list,
@@ -514,15 +531,15 @@ function History({
   list: Experience[];
   positions: Record<string, ClubPosition[]>;
   onEdit: (e: Experience) => void;
-  onPositions: (club: string) => void;
+  onPositions: (key: string, name: string) => void;
 }) {
-  // Clubs shown in this (possibly filtered) list, by key → display name.
+  // Clubs and single entries with positions in this (possibly filtered) list, by key → display name.
   const clubs = new Map<string, string>();
-  for (const e of list) if (e.group?.trim()) clubs.set(clubKey(e.group), e.group.trim());
-  const roleEvents: HistoryEvent[] = [...clubs].flatMap(([key, club]) =>
-    (positions[key] ?? []).flatMap((p) => [
-      { date: p.startDate, kind: 'role-start' as const, club, title: p.title },
-      ...(p.endDate ? [{ date: p.endDate, kind: 'role-end' as const, club, title: p.title }] : []),
+  for (const e of list) clubs.set(positionsKey(e), e.group?.trim() || positionsName(e));
+  const roleEvents: HistoryEvent[] = [...clubs].flatMap(([posKey, club]) =>
+    (positions[posKey] ?? []).flatMap((p) => [
+      { date: p.startDate, kind: 'role-start' as const, posKey, club, title: p.title },
+      ...(p.endDate ? [{ date: p.endDate, kind: 'role-end' as const, posKey, club, title: p.title }] : []),
     ]),
   );
   const events: HistoryEvent[] = [
@@ -557,14 +574,14 @@ function History({
             </h3>
             <ol>
               {m.items.map((ev, i) => (
-                <li key={`${ev.exp ? ev.exp.id : ev.club}-${ev.kind}-${i}`} className={`history-item history-${ev.kind}`}>
+                <li key={`${ev.exp ? ev.exp.id : ev.posKey}-${ev.kind}-${i}`} className={`history-item history-${ev.kind}`}>
                   <span className="history-date">{formatDate(ev.date)}</span>
                   {!ev.exp ? (
                     <div>
                       <p>
                         <span className="history-kind">{label[ev.kind]}</span> <strong>{ev.title}</strong>
                         <span className="muted"> · </span>
-                        <button className="link-btn" onClick={() => onPositions(ev.club)}>
+                        <button className="link-btn" onClick={() => onPositions(ev.posKey, ev.club)}>
                           {ev.club}
                         </button>
                       </p>
@@ -602,7 +619,7 @@ function History({
 
 export default function Experiences() {
   const { experiences, clubPositions = {} } = useStore();
-  const [positionsFor, setPositionsFor] = useState<string | null>(null);
+  const [positionsFor, setPositionsFor] = useState<{ key: string; name: string } | null>(null);
   const [filter, setFilter] = useState<Category | 'all'>('all');
   const [view, setView] = useState<'list' | 'history'>('list');
   const [editing, setEditing] = useState<Experience | null>(null);
@@ -628,7 +645,10 @@ export default function Experiences() {
 
   const remove = (e: Experience) => {
     if (confirm(`Delete "${e.title}" and its logged hours?`)) {
-      setState((s) => ({ ...s, experiences: s.experiences.filter((x) => x.id !== e.id) }));
+      setState((s) => {
+        const { [`exp:${e.id}`]: _dropped, ...pos } = s.clubPositions ?? {};
+        return { ...s, experiences: s.experiences.filter((x) => x.id !== e.id), clubPositions: pos };
+      });
       setEditing(null);
     }
   };
@@ -706,7 +726,7 @@ export default function Experiences() {
           </button>
         </Empty>
       ) : view === 'history' ? (
-        <History list={shown} positions={clubPositions} onEdit={setEditing} onPositions={setPositionsFor} />
+        <History list={shown} positions={clubPositions} onEdit={setEditing} onPositions={(key, name) => setPositionsFor({ key, name })} />
       ) : (
         <div className="exp-list">
           {units.map((u) =>
@@ -729,7 +749,7 @@ export default function Experiences() {
                       <strong>{Math.round(u.members.reduce((sum, e) => sum + experienceHours(e), 0)).toLocaleString('en-US')}</strong>
                       <span className="muted small">hrs total</span>
                     </div>
-                    <button className="btn btn-small btn-ghost" onClick={() => setPositionsFor(u.name!)}>
+                    <button className="btn btn-small btn-ghost" onClick={() => setPositionsFor({ key: clubKey(u.name!), name: u.name! })}>
                       <BadgeCheck size={14} aria-hidden /> {clubPositions[clubKey(u.name)]?.length ? 'Positions' : 'Add position'}
                     </button>
                     <button className="btn btn-small btn-ghost" onClick={() => setEditing(blank(u.name))}>
@@ -742,7 +762,14 @@ export default function Experiences() {
                 ))}
               </section>
             ) : (
-              <ExpCard key={u.key} e={u.members[0]} onLog={() => setLogging(u.members[0])} onEdit={() => setEditing(u.members[0])} />
+              <ExpCard
+                key={u.key}
+                e={u.members[0]}
+                positions={clubPositions[positionsKey(u.members[0])]}
+                onLog={() => setLogging(u.members[0])}
+                onEdit={() => setEditing(u.members[0])}
+                onPositions={() => setPositionsFor({ key: positionsKey(u.members[0]), name: positionsName(u.members[0]) })}
+              />
             ),
           )}
         </div>
@@ -758,8 +785,8 @@ export default function Experiences() {
         </Modal>
       )}
       {positionsFor && (
-        <Modal title={`Positions · ${positionsFor}`} onClose={() => setPositionsFor(null)}>
-          <Positions club={positionsFor} onClose={() => setPositionsFor(null)} />
+        <Modal title={`Positions · ${positionsFor.name}`} onClose={() => setPositionsFor(null)}>
+          <Positions posKey={positionsFor.key} club={positionsFor.name} onClose={() => setPositionsFor(null)} />
         </Modal>
       )}
       {logging && (
