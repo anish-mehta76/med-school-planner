@@ -112,7 +112,7 @@ function ExperienceForm({ initial, onClose, onDelete }: { initial: Experience; o
             <option key={g} value={g} />
           ))}
         </datalist>
-        <span className="hint">A club or program behind this. Entries with the same name are shown together and count as one AMCAS slot.</span>
+        <span className="hint">A club or program behind this. Entries with the same name are shown together, count as one AMCAS slot, and get an Add position button for roles you hold in the club.</span>
       </label>
       <label>
         Organization

@@ -1,5 +1,6 @@
 import type { AppState, Experience } from '../types';
 import { defaultState, localDate, uid } from '../store/useStore';
+import { clubKey } from '../engine/positions';
 
 /** Example profile so you can see how the planner behaves before entering your own data. */
 export function sampleState(): AppState {
@@ -56,6 +57,35 @@ export function sampleState(): AppState {
       }),
       exp({ title: 'Habitat for Humanity build days', organization: 'Habitat Campus Chapter', category: 'nonclinical-volunteer', startDate: `${y - 1}-03-01`, endDate: `${y - 1}-05-01`, baseHours: 30 }),
       exp({ title: 'Organic chemistry tutor', organization: 'Learning Center', category: 'teaching', startDate: `${y}-01-10`, ongoing: true, hoursPerWeek: 3, baseHours: 60 }),
+      exp({
+        title: 'Our Daily Bread meal service',
+        organization: 'Our Daily Bread',
+        group: 'ABC Health',
+        category: 'nonclinical-volunteer',
+        startDate: `${y - 1}-09-15`,
+        ongoing: true,
+        hoursPerWeek: 2,
+        baseHours: 50,
+        description: 'Serve meals and help run the line at a downtown soup kitchen with the club.',
+      }),
+      exp({
+        title: 'Club 1111 health education',
+        organization: 'Club 1111',
+        group: 'ABC Health',
+        category: 'nonclinical-volunteer',
+        startDate: `${y}-02-01`,
+        ongoing: true,
+        hoursPerWeek: 1,
+        baseHours: 20,
+        description: 'Lead short health workshops for middle schoolers in an after-school program.',
+      }),
     ],
+    // Positions held in a club are kept by its "Part of" name (see Experiences → the club's header).
+    clubPositions: {
+      [clubKey('ABC Health')]: [
+        { id: uid(), title: 'Treasurer', startDate: `${y}-01-15`, leadership: true },
+        { id: uid(), title: 'General member', startDate: `${y - 1}-09-15`, endDate: `${y}-01-15`, leadership: false },
+      ],
+    },
   };
 }
