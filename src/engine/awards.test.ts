@@ -41,6 +41,24 @@ describe('award lookup', () => {
     }
   });
 
+  it('finds the national, language and study-abroad awards', () => {
+    expect(searchCatalog('UGSP')[0].id).toBe('nih-ugsp');
+    expect(searchCatalog('boren')[0].id).toBe('boren-scholarship');
+    expect(searchCatalog('hindi summer')[0].id).toBe('aiis-language');
+    expect(searchCatalog('sigma xi')[0].id).toBe('sigma-xi-giar');
+    expect(searchCatalog('vredenburg')[0].id).toBe('jhu-vredenburg');
+  });
+
+  it('entries checked on 2026-12-14 have a deadline still ahead, or say why there is none', () => {
+    const batch = AWARD_CATALOG.filter((c) => c.checkedOn === '2026-12-14');
+    expect(batch.length).toBeGreaterThanOrEqual(21);
+    for (const c of batch) {
+      if (c.deadline) expect(c.deadline > c.checkedOn, c.id).toBe(true);
+      else expect(c.caution, c.id).toMatch(/deadline/i);
+      if (c.opensOn && c.deadline) expect(c.opensOn < c.deadline, c.id).toBe(true);
+    }
+  });
+
   it('fills a tracked award from the catalog', () => {
     let n = 0;
     const c = AWARD_CATALOG.find((x) => x.id === 'jhu-summer-pura')!;

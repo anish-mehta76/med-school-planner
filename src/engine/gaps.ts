@@ -88,8 +88,9 @@ export function scoreAreas(state: AppState, now = new Date()): AreaStatus[] {
       return { area: b.area, benchmark: b, current: done, projected: pending, severity: rate(done, pending, b) };
     }
     if (b.area === 'leadership') {
-      // Leadership entries, plus clubs where you hold or held an officer-type position.
-      const n = state.experiences.filter((e) => e.category === 'leadership').length + leadershipClubs(state.clubPositions);
+      // Only clubs or entries where you hold or held a position marked as leadership. An entry's
+      // category alone doesn't count: a role has to be recorded on it.
+      const n = leadershipClubs(state.clubPositions, state.experiences);
       return { area: b.area, benchmark: b, current: n, projected: n, severity: rate(n, n, b) };
     }
     const value = b.area === 'gpa' ? state.academics.gpa : state.academics.mcat;
@@ -144,8 +145,8 @@ export function findGaps(state: AppState, now = new Date()): Gap[] {
         area: 'leadership',
         severity: a.severity,
         title: 'No leadership role logged',
-        detail: 'Schools look for initiative: officer positions, starting a project, leading a team, or mentoring.',
-        action: 'Run for an officer role in a club you already attend, or start a small service project.',
+        detail: 'Schools look for initiative: officer positions, starting a project, leading a team, or mentoring. Only positions you add to a club or entry count here.',
+        action: 'If you already hold a role, add it with Add position on that club or entry. Otherwise, run for an officer role in a club you already attend.',
       });
     } else if (a.current !== undefined) {
       gaps.push({

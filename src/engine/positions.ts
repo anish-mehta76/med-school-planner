@@ -65,9 +65,16 @@ export function movePositions(
   return { ...rest, [to]: sortPositions([...(pos[to] ?? []), ...moved]) };
 }
 
-/** Number of clubs where you hold or held a leadership position. */
-export function leadershipClubs(positions: Record<string, ClubPosition[]> | undefined): number {
-  return Object.values(positions ?? {}).filter((list) => list.some((p) => p.leadership)).length;
+/**
+ * Number of clubs or single entries where you hold or held a leadership position. With
+ * `experiences`, positions left under a club or entry that no longer exists are ignored.
+ */
+export function leadershipClubs(
+  positions: Record<string, ClubPosition[]> | undefined,
+  experiences?: { id: string; group?: string }[],
+): number {
+  const live = experiences && new Set(experiences.map(positionsKey));
+  return Object.entries(positions ?? {}).filter(([k, list]) => (!live || live.has(k)) && list.some((p) => p.leadership)).length;
 }
 
 /** Keeps only well-formed positions from a saved state. */

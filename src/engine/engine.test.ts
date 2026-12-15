@@ -61,6 +61,15 @@ describe('scoreAreas', () => {
     const s = state({ experiences: [exp({ baseHours: 700 })] });
     expect(scoreAreas(s, NOW).find((a) => a.area === 'clinical')!.severity).toBe('strong');
   });
+
+  it('counts leadership only from positions, not the Leadership category', () => {
+    const club = exp({ id: 'c', category: 'leadership', group: 'ABC Health' });
+    const solo = exp({ id: 's', category: 'leadership' });
+    const lead = (s: AppState) => scoreAreas(s, NOW).find((a) => a.area === 'leadership')!.current;
+    expect(lead(state({ experiences: [club, solo] }))).toBe(0);
+    const officer = { id: 'p', title: 'Treasurer', startDate: '2026-01-01', leadership: true };
+    expect(lead(state({ experiences: [club, solo], clubPositions: { 'abc health': [officer] } }))).toBe(1);
+  });
 });
 
 describe('findGaps', () => {

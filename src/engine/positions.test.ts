@@ -78,6 +78,11 @@ describe('club positions', () => {
     ).toBe(1);
   });
 
+  it('ignores positions whose club or entry is gone', () => {
+    const lead = { ...member, leadership: true };
+    expect(leadershipClubs({ 'abc health': [lead], 'exp:x': [lead], 'old club': [lead] }, [{ id: 'a', group: 'ABC Health' }, { id: 'x' }])).toBe(2);
+  });
+
   it('survives a save round trip and drops bad entries', () => {
     expect(normalizePositions({ 'ABC Health ': [member, { id: 1 }] })).toEqual({
       'abc health': [member],
