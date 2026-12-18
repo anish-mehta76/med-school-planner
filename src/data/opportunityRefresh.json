@@ -1,8 +1,8 @@
 {
- "refreshedAt": "2026-12-16",
+ "refreshedAt": "2026-12-18",
  "watch": {
   "jhu-pura": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://hour.jhu.edu/opportunities/pura/",
@@ -17,7 +17,7 @@
    ]
   },
   "jhu-summer-pura": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://hour.jhu.edu/opportunities/summerpura/",
@@ -29,7 +29,7 @@
    ]
   },
   "jhu-bdp-summer": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://hour.jhu.edu/opportunities/bdpsp/",
@@ -41,7 +41,7 @@
    ]
   },
   "jhu-hu-summer": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://hour.jhu.edu/opportunities/husummer/",
@@ -53,7 +53,7 @@
    ]
   },
   "jhu-catalyst": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://hour.jhu.edu/opportunities/catalyst/",
@@ -63,7 +63,7 @@
    ]
   },
   "jhu-ursca": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/grants-and-fellowships/",
@@ -86,7 +86,7 @@
    ]
   },
   "jhu-uurf": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/uurf/",
@@ -109,7 +109,7 @@
    ]
   },
   "jhu-posner": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/ethan-m-posner-fellowship/",
@@ -134,7 +134,7 @@
    ]
   },
   "jhu-coleman-perez": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/coleman-perez-research-grant/",
@@ -159,7 +159,7 @@
    ]
   },
   "jhu-albstein": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/albstein-research-scholarship/",
@@ -184,7 +184,7 @@
    ]
   },
   "jhu-camp-farber": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/john-camp-and-mindy-farber-74-endowed-award/",
@@ -209,7 +209,7 @@
    ]
   },
   "jhu-shiu-liu": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/jeffrey-ma-shiu-and-emily-liu-endowed-aspire-award/",
@@ -234,7 +234,7 @@
    ]
   },
   "jhu-goodman": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/louis-e-goodman-award/",
@@ -259,7 +259,7 @@
    ]
   },
   "jhu-bander": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/bander-family-fund-award/",
@@ -284,7 +284,7 @@
    ]
   },
   "jhu-phares": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/the-phares-family-grant-for-international-engagement/",
@@ -309,7 +309,7 @@
    ]
   },
   "jhu-saraf": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/dr-saraf-memorial-award/",
@@ -334,7 +334,7 @@
    ]
   },
   "jhu-tyler": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/tyler-center-fellowship/",
@@ -359,7 +359,7 @@
    ]
   },
   "jhu-meg-walsh": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/meg-walsh-award/",
@@ -382,7 +382,7 @@
    ]
   },
   "jhu-aspire": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/aspire-grant/",
@@ -403,7 +403,7 @@
    ]
   },
   "jhu-ksas-travel": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/ksas-undergraduate-conference-travel-grant/",
@@ -413,7 +413,7 @@
    ]
   },
   "jhu-geo-scholarship": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://studyabroad.jhu.edu/jhu-abroad/plan/scholarships/",
@@ -423,7 +423,7 @@
    ]
   },
   "jhu-cle-abroad": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/cle/about/study-abroad-scholarship/",
@@ -433,7 +433,7 @@
    ]
   },
   "jhu-fredericks-aspire": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/fredericks-aspire-grant-short-term-project-grant/",
@@ -443,7 +443,7 @@
    ]
   },
   "jhu-vredenburg": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://engineering.jhu.edu/ug-academic/engagement/vredenburg/",
@@ -458,7 +458,7 @@
    ]
   },
   "jhu-kelly-clyne": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/ursca/projects/kelly-clyne-summer-internship-grant-for-film-television/",
@@ -468,7 +468,7 @@
    ]
   },
   "jhu-max-kade": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://krieger.jhu.edu/modern-languages-literatures/german/max-kade/",
@@ -478,7 +478,7 @@
    ]
   },
   "goldwater": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://goldwaterscholarship.gov/students/overview/",
@@ -493,7 +493,7 @@
    ]
   },
   "truman": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.truman.gov/apply/applying/eligibility",
@@ -524,7 +524,7 @@
    ]
   },
   "udall": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.udall.gov/OurPrograms/Scholarship/Scholarship",
@@ -558,7 +558,7 @@
    ]
   },
   "gilman": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.gilmanscholarship.org/applicants/eligibility/",
@@ -573,7 +573,7 @@
    ]
   },
   "nih-ugsp": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.training.nih.gov/research-training/pb/ugsp/",
@@ -590,7 +590,7 @@
    ]
   },
   "aps-surf": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.physiology.org/surf",
@@ -600,7 +600,7 @@
    ]
   },
   "endo-kaiser-goldberg": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.endocrine.org/awards/kaiser-goldberg-research-fellowship",
@@ -615,7 +615,7 @@
    ]
   },
   "sigma-xi-giar": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.sigmaxi.org/programs/grants-in-aid",
@@ -630,7 +630,7 @@
    ]
   },
   "astronaut-scholarship": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.astronautscholarship.org/programs/astronaut-scholar-award/",
@@ -645,7 +645,7 @@
    ]
   },
   "hollings": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.noaa.gov/office-education/hollings-scholarship",
@@ -664,7 +664,7 @@
    ]
   },
   "apia-scholars": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://apiascholars.org/scholarship/",
@@ -685,7 +685,7 @@
    ]
   },
   "wiesel-ethics-prize": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://eliewieselfoundation.org/prize-in-ethics/",
@@ -697,7 +697,7 @@
    ]
   },
   "boren-scholarship": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.borenawards.org/",
@@ -737,7 +737,7 @@
    ]
   },
   "aiis-language": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.indiastudies.org/language-programs/",
@@ -749,7 +749,7 @@
    ]
   },
   "freeman-asia": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.iie.org/programs/freeman-asia/",
@@ -769,22 +769,29 @@
    ]
   },
   "fund-education-abroad": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://fundforeducationabroad.org/apply/",
      "status": 200,
-     "upcoming": []
+     "upcoming": [
+      "2027-02-03"
+     ]
     },
     {
      "url": "https://fundforeducationabroad.org/scholarships/",
      "status": 200,
      "upcoming": []
     }
+   ],
+   "nextCycle": true,
+   "changedOn": "2026-12-18",
+   "added": [
+    "2027-02-03"
    ]
   },
   "sigma-delta-pi-abroad": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://sigmadeltapi.org/blog/awards/undergraduate-study-abroad-awards/",
@@ -798,7 +805,7 @@
    ]
   },
   "pkp-study-abroad": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.phikappaphi.org/grants-awards/study-abroad",
@@ -812,7 +819,7 @@
    ]
   },
   "nih-sip": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.training.nih.gov/research-training/pb/sip/",
@@ -842,7 +849,7 @@
    ]
   },
   "nci-dceg": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://dceg.cancer.gov/fellowship-training/become-a-summer-intern",
@@ -872,7 +879,7 @@
    ]
   },
   "nci-cri": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.cancer.gov/grants-training/training/at-nci/cancer-research-interns-program",
@@ -908,7 +915,7 @@
    ]
   },
   "jhu-som-sip": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.hopkinsmedicine.org/som/pathway/sip",
@@ -920,7 +927,7 @@
    ]
   },
   "msk-qsure": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.mskcc.org/departments/epidemiology-biostatistics/educational-opportunities/quantitative-sciences-summer-undergraduate-research-experience-qsure",
@@ -930,7 +937,7 @@
    ]
   },
   "tri-gateways": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://teach.weill.cornell.edu/mdphd/undergraduate-summer-program",
@@ -944,7 +951,7 @@
    "nextCycle": true
   },
   "sinai-bigdata": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://labs.icahn.mssm.edu/maayanlab/summer-research-program/",
@@ -957,7 +964,7 @@
    ]
   },
   "wcm-access": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://gradschool.weill.cornell.edu/access-and-belonging/capacity-building-programs/access",
@@ -970,7 +977,7 @@
    "nextCycle": true
   },
   "cshl-urp": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.cshl.edu/education/undergraduate-research-program/",
@@ -980,7 +987,7 @@
    ]
   },
   "columbia-yes": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.cancer.columbia.edu/education/educational-opportunities/high-school-and-undergraduate-programs/yes-heights-program",
@@ -995,7 +1002,7 @@
    "nextCycle": true
   },
   "columbia-iicd": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://cancerdynamics.columbia.edu/summer-research-internship",
@@ -1005,7 +1012,7 @@
    ]
   },
   "msk-mechanistic": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.mskcc.org/education-training/summer-scientific-undergraduate-programs/mechanistic-biology-summer-program",
@@ -1020,7 +1027,7 @@
    ]
   },
   "nyu-surp": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
@@ -1034,7 +1041,7 @@
    ]
   },
   "einstein-surp": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://einsteinmed.edu/education/phd/the-summer-undergrad-research-program/how-to-apply.aspx",
@@ -1048,7 +1055,7 @@
    ]
   },
   "sinai-surp4us": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://icahn.mssm.edu/education/non-degree/surp4us",
@@ -1060,7 +1067,7 @@
    ]
   },
   "rockefeller-surf": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.rockefeller.edu/education-and-training/surf/",
@@ -1074,7 +1081,7 @@
    "nextCycle": true
   },
   "wcm-biostat": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://phs.weill.cornell.edu/research-collaboration/divisions-institutes/biostatistics/biostatistics-summer-internship",
@@ -1086,7 +1093,7 @@
    ]
   },
   "msk-immigrant-health": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.mskcc.org/departments/psychiatry-behavioral-sciences/immigrant-health/about",
@@ -1096,7 +1103,7 @@
    ]
   },
   "amgen-scholars": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://amgenscholars.com/us-program/",
@@ -1123,7 +1130,7 @@
    ]
   },
   "fred-hutch-surp": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.fredhutch.org/en/education-training/teachers-students/high-school-undergraduate-students/summer-undergraduate-research-program.html",
@@ -1148,7 +1155,7 @@
    ]
   },
   "mda-spcr": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/summer-program-in-cancer-research.html",
@@ -1170,7 +1177,7 @@
    ]
   },
   "mda-cprit-cure": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.mdanderson.org/education-training/degrees-programs/summer-research-programs/cprit-cure.html",
@@ -1188,7 +1195,7 @@
    ]
   },
   "case-cansur": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://case.edu/cancer/training-education/cansur",
@@ -1207,7 +1214,7 @@
    ]
   },
   "roswell-sure-can": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.roswellpark.org/education/high-school-undergrad/college-summer-research-program",
@@ -1224,7 +1231,7 @@
    ]
   },
   "hcc-cure-rai": {
-   "checkedOn": "2026-12-16",
+   "checkedOn": "2026-12-18",
    "sources": [
     {
      "url": "https://www.hcc.harvard.edu/training/high-school-college-postbacc/cure-rai-program",
@@ -1239,7 +1246,7 @@
    ]
   }
  },
- "reuCheckedOn": "2026-12-16",
+ "reuCheckedOn": "2026-12-18",
  "reuSites": [
   {
    "id": "nsf-reu-2548175",
@@ -1530,21 +1537,6 @@
    "endsOn": "2027-02-28"
   },
   {
-   "id": "nsf-reu-2349454",
-   "title": "ASL-English Bilingual Cognitive and Educational Neuroscience Training and Research Experience (ASL-English Bilingual CENTRE)",
-   "host": "Gallaudet University",
-   "city": "Washington Dc",
-   "state": "DC",
-   "pi": "ilaria berteletti",
-   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2349454",
-   "etap": false,
-   "interests": [
-    "neuroscience"
-   ],
-   "region": "baltimore-dc",
-   "endsOn": "2028-04-30"
-  },
-  {
    "id": "nsf-reu-2244195",
    "title": "Inclusive and collaborative approach to cellular and molecular biology for undergraduate researchers at Delaware State University",
    "host": "Delaware State University",
@@ -1610,6 +1602,24 @@
    ],
    "region": "elsewhere",
    "endsOn": "2028-08-31"
+  },
+  {
+   "id": "nsf-reu-2348203",
+   "title": "SURFing the Interface between Chemistry and Biology",
+   "host": "University of Florida",
+   "city": "Jupiter",
+   "state": "FL",
+   "pi": "Courtney Miller",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348203",
+   "summers": "2024-2026",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab",
+    "clinical"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2027-03-31"
   },
   {
    "id": "nsf-reu-2545517",
@@ -1968,6 +1978,23 @@
    ],
    "region": "elsewhere",
    "endsOn": "2028-03-31"
+  },
+  {
+   "id": "nsf-reu-2548040",
+   "title": "IUSC: Biological Collections and the Extended Specimen for Innovative Research Experiences",
+   "host": "University of Illinois at Urbana-Champaign",
+   "city": "Urbana",
+   "state": "IL",
+   "pi": "Robin Warne",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2548040",
+   "summers": "2027–2029",
+   "students": 10,
+   "etap": true,
+   "interests": [
+    "lab"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2029-04-30"
   },
   {
    "id": "nsf-reu-2447593",
@@ -2400,24 +2427,6 @@
    ],
    "region": "elsewhere",
    "endsOn": "2029-03-31"
-  },
-  {
-   "id": "nsf-reu-2243824",
-   "title": "Botany and Conservation Biology Research at the Missouri Botanical Garden",
-   "host": "Missouri Botanical Garden",
-   "city": "Saint Louis",
-   "state": "MO",
-   "pi": "Wendy Applequist",
-   "url": "http://www.mobot.org/reu",
-   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2243824",
-   "summers": "2023-2025",
-   "students": 10,
-   "etap": true,
-   "interests": [
-    "lab"
-   ],
-   "region": "elsewhere",
-   "endsOn": "2027-02-28"
   },
   {
    "id": "nsf-reu-2548462",
@@ -2922,6 +2931,23 @@
    ],
    "region": "nyc",
    "endsOn": "2027-03-31"
+  },
+  {
+   "id": "nsf-reu-2348889",
+   "title": "Physics and Chemistry Research at The College of Wooster",
+   "host": "College of Wooster",
+   "city": "Wooster",
+   "state": "OH",
+   "pi": "Susan Lehman",
+   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2348889",
+   "students": 8,
+   "etap": false,
+   "interests": [
+    "lab",
+    "engineering"
+   ],
+   "region": "elsewhere",
+   "endsOn": "2028-03-31"
   },
   {
    "id": "nsf-reu-2349468",
@@ -3596,24 +3622,6 @@
    ],
    "region": "elsewhere",
    "endsOn": "2027-08-31"
-  },
-  {
-   "id": "nsf-reu-2244041",
-   "title": "Interdisciplinary Program in Multi-scale Biological Networks",
-   "host": "William Marsh Rice University",
-   "city": "Houston",
-   "state": "TX",
-   "pi": "Natalia Kirienko",
-   "url": "https://www.nsfetap.gov/",
-   "nsfUrl": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2244041",
-   "summers": "2023-2025",
-   "students": 10,
-   "etap": true,
-   "interests": [
-    "lab"
-   ],
-   "region": "elsewhere",
-   "endsOn": "2027-02-28"
   },
   {
    "id": "nsf-reu-2447859",
